@@ -1371,7 +1371,7 @@
   // src/components/PageControl/PageControl.tsx
   var import_react25 = __toESM(require_react());
   var import_jsx_runtime23 = __toESM(require_jsx_runtime()), PageControl = (0, import_react25.forwardRef)(function({ count, page, defaultPage = 0, onChange, background = "automatic", maxVisible = 10, className, "aria-label": ariaLabel, ...rest }, ref) {
-    let [current, setCurrent] = useControllableState({ value: page, defaultValue: defaultPage, onChange }), scrubbing = (0, import_react25.useRef)(!1), trackRef = (0, import_react25.useRef)(null), dotsRef = (0, import_react25.useRef)([]), go = (n, focus = !1) => {
+    let [current, setCurrent] = useControllableState({ value: page, defaultValue: defaultPage, onChange }), scrubbing = (0, import_react25.useRef)(!1), moved = (0, import_react25.useRef)(!1), trackRef = (0, import_react25.useRef)(null), dotsRef = (0, import_react25.useRef)([]), go = (n, focus = !1) => {
       var _a;
       let next = Math.max(0, Math.min(count - 1, n));
       next !== current && setCurrent(next), focus && ((_a = dotsRef.current[next]) == null || _a.focus());
@@ -1399,14 +1399,14 @@
             className: "ios27-pagecontrol-track",
             onPointerDown: (e) => {
               var _a;
-              background !== "minimal" && (scrubbing.current = !0, e.currentTarget.setPointerCapture(e.pointerId), (_a = e.currentTarget.parentElement) == null || _a.classList.add("is-scrubbing"));
+              background !== "minimal" && (scrubbing.current = !0, moved.current = !1, e.currentTarget.setPointerCapture(e.pointerId), (_a = e.currentTarget.parentElement) == null || _a.classList.add("is-scrubbing"));
             },
             onPointerMove: (e) => {
-              scrubbing.current && fromPointer(e);
+              scrubbing.current && (moved.current = !0, fromPointer(e));
             },
             onPointerUp: (e) => {
               var _a;
-              scrubbing.current = !1, (_a = e.currentTarget.parentElement) == null || _a.classList.remove("is-scrubbing");
+              scrubbing.current && !moved.current && e.button === 0 && fromPointer(e), scrubbing.current = !1, (_a = e.currentTarget.parentElement) == null || _a.classList.remove("is-scrubbing");
             },
             onPointerCancel: (e) => {
               var _a;
