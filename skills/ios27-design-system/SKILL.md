@@ -2,6 +2,10 @@
 name: ios27-design-system
 description: Design and build interfaces in Apple's iOS 27 style — Liquid Glass, the system colors with Increase Contrast variants, the SF type ramp, capsule controls and iOS 27 chrome metrics — with a ready React 18 component library (27 components), CSS tokens, screen patterns and seven example screens. Use when making iPhone or iPad mockups, app screens, flows, prototypes or web UI that should look and behave like iOS 27, or when the user mentions the iOS 27 design system, Liquid Glass or Apple's Human Interface Guidelines for a screen.
 license: MIT. See LICENSE.txt
+metadata:
+  version: "1.1.0"
+  author: axtx
+  homepage: https://github.com/axtx/ios27-design-system
 ---
 
 # iOS 27 design system
@@ -23,7 +27,7 @@ Apple's iOS 27 design language for the web, as tokens, a React 18 bundle (`windo
 | `references/components.md` | Every component: what to provide, the rules, its props. |
 | `references/examples.md` | The seven example screens and their component trees. |
 | `references/tokens.md` | Every token's value in each theme, with its usage. |
-| `scripts/inline_page.py` | Turns a page that links these assets into one self-contained HTML file (for artifacts and anywhere files can't be served). |
+| `scripts/inline_page.py` | Turns a page that links these assets into one self-contained HTML file (for chat artifacts, canvases and anywhere files can't be served). |
 
 Read only what the task needs: `building-screens.md` for any whole screen, the component's entry in `components.md` before using it, `tokens.md` when you need a value, `guidelines.md` for a rule you're unsure of.
 
@@ -81,7 +85,8 @@ Load, in order: `tokens.css`, `components/bundle.css`, React, ReactDOM, then `co
 
 - Every component is controllable (`value` / `checked` / `selected` / `open` + `onChange`) or uncontrolled (`default…`).
 - JSX works the same with a build step. Without one, use `React.createElement`, as every preview does.
-- **Single-file output** (a claude.ai artifact, an email, a page that can't load sibling files): write the page with the links above, then run `python3 scripts/inline_page.py page.html out.html --assets <this skill>/assets` to inline every stylesheet and script. Or inline them yourself: `tokens.css` and `bundle.css` in `<style>`, the two React files and `bundle.js` in classic `<script>`s, writing any `</script` inside as `<\/script`.
+- **Single-file output** (an artifact or canvas in a chat app, an email, a page that can't load sibling files): write the page with the links above, then run `python3 scripts/inline_page.py page.html out.html --assets <this skill>/assets` to inline every stylesheet and script. Or inline them yourself: `tokens.css` and `bundle.css` in `<style>`, the two React files and `bundle.js` in classic `<script>`s, writing any `</script` inside as `<\/script`.
+- **No access to these files** (the skill was pasted into a chat, or the tool can't read or serve its folder): link the same five files from the CDN, in the same order. The base is `https://cdn.jsdelivr.net/gh/axtx/ios27-design-system@1/skills/ios27-design-system/assets/`, followed by `tokens.css`, `components/bundle.css`, `components/lib/react.production.min.js`, `components/lib/react-dom.production.min.js` and `components/bundle.js`. The references are at the same address with `references/` in place of `assets/`.
 - **No runtime** (Figma, SwiftUI, slides, plain HTML/CSS): use the values in `references/tokens.md` and rebuild each component from its rules and metrics in `references/components.md`.
 
 ## Components

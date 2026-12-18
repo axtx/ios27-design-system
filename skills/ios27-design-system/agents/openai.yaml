@@ -1,0 +1,12 @@
+# How this skill appears in Codex and the ChatGPT desktop app.
+# Other agents ignore this file.
+interface:
+  display_name: "iOS 27 Design System"
+  short_description: "Design and build iOS 27 screens with Liquid Glass"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
+  brand_color: "#0088FF"
+  default_prompt: "Use $ios27-design-system to design an iPhone settings screen for a podcast app, in light and dark."
+
+policy:
+  allow_implicit_invocation: true

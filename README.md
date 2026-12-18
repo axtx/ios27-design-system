@@ -4,13 +4,13 @@
 
 # iOS 27 Design System
 
-Apple's iOS 27 design language for the web — Liquid Glass, the system colors with their Increase Contrast variants, the SF type ramp, capsule controls and iOS 27 chrome metrics — packaged as a **Claude skill** and a **React 18 component library**: 27 components, CSS tokens in four themes, screen patterns, seven example screens and a 97-page reference.
+Apple's iOS 27 design language for the web — Liquid Glass, the system colors with their Increase Contrast variants, the SF type ramp, capsule controls and iOS 27 chrome metrics — packaged as an **agent skill** for Claude, ChatGPT, Gemini and other AI agents, and a **React 18 component library**: 27 components, CSS tokens in four themes, screen patterns, seven example screens and a 97-page reference.
 
-Install it once, then ask Claude for an iPhone or iPad screen. It builds from these components and tokens, in light and dark, with the motion included.
+Install it once, then ask your agent for an iPhone or iPad screen. It builds from these components and tokens, in light and dark, with the motion included.
 
 <p align="center">
   <b><a href="#install">Install</a></b> &nbsp;·&nbsp;
-  <b><a href="#use-it-in-claude">Use it in Claude</a></b> &nbsp;·&nbsp;
+  <b><a href="#use-it">Use it</a></b> &nbsp;·&nbsp;
   <b><a href="#use-it-in-a-page">Use it in a page</a></b> &nbsp;·&nbsp;
   <b><a href="docs/ios27-design-system.pdf">Reference (PDF)</a></b>
 </p>
@@ -71,7 +71,7 @@ Each clip is the shipped component bundle running in a browser. Where a gray dot
 | :---: | :---: | :---: | :---: | :---: |
 | Buttons to sheets, each with its rules, props and a runnable preview | Color, type, spacing, radius, blur and motion, as CSS and JSON | Light and dark, each with Increased Contrast | One fictional read-later app, on iPhone and iPad | Every component and screen, in light and dark |
 
-- **A Claude skill** — [`skills/ios27-design-system/`](skills/ios27-design-system/SKILL.md). Teaches Claude the rules, tokens, components and screen patterns, and ships the runtime, so it can mock up and build iOS 27 screens that follow Apple's Human Interface Guidelines.
+- **An agent skill** — [`skills/ios27-design-system/`](skills/ios27-design-system/SKILL.md), in the open [Agent Skills](https://agentskills.io) format. Teaches Claude, ChatGPT, Gemini and other agents the rules, tokens, components and screen patterns, and ships the runtime, so it can mock up and build iOS 27 screens that follow Apple's Human Interface Guidelines.
 - **27 React components** on `window.iOS27`. Every component comes with its rules and props, and has a runnable preview in light and dark.
   - **Controls:** Button, Toggle, Slider, Stepper, SegmentedControl, Picker, TextField, SearchBar.
   - **Lists and layout:** ListRow with spring-physics swipe actions, ListSection, DisclosureGroup, Page, and Device, a real-size iPhone/iPad frame.
@@ -84,46 +84,128 @@ Each clip is the shipped component bundle running in a browser. Where a gray dot
 
 ## Install
 
-### Claude Code — as a plugin
+The skill is one folder in the open [Agent Skills](https://agentskills.io) format, so the same files work in every agent that reads it. Pick where you work:
+
+| Where you work | How to install |
+| --- | --- |
+| Claude Code | [Plugin](#claude-code), two commands |
+| Claude.ai and the Claude desktop app | [Upload the zip](#claudeai) |
+| ChatGPT | [Upload the zip](#chatgpt) |
+| Codex and the ChatGPT desktop app | [Plugin, or the skill folder](#codex-and-the-chatgpt-desktop-app) |
+| Gemini app | [Upload the Gemini zip](#gemini-app) |
+| Antigravity and Gemini CLI | [Plugin, or the skill folder](#antigravity-and-gemini-cli) |
+| Cursor, GitHub Copilot, OpenCode, Windsurf, Goose and others | [One command](#other-agents) |
+| Muse, and chat apps with no skill support | [Paste the skill into a chat](#chat-apps-with-no-skill-support) |
+
+### Claude Code
+
+As a plugin:
 
 ```
 /plugin marketplace add axtx/ios27-design-system
 /plugin install ios27-design-system@axtx
 ```
 
-### Claude Code — as a skill folder
-
-For every project on your machine:
-
-```bash
-git clone https://github.com/axtx/ios27-design-system
-mkdir -p ~/.claude/skills
-cp -r ios27-design-system/skills/ios27-design-system ~/.claude/skills/
-```
-
-For one project, so the skill is committed with it and your teammates get it too, copy the same folder into `.claude/skills/` at the project's root instead.
+Or as a skill folder, with the [install script](#the-install-script): `./install.sh claude` for every project on your machine, or `./install.sh claude --project` inside one project, so the skill is committed with it and your teammates get it too.
 
 ### Claude.ai
 
 Download [`ios27-design-system.zip`](https://github.com/axtx/ios27-design-system/releases/latest/download/ios27-design-system.zip) (also in [`dist/`](dist/ios27-design-system.zip)), then upload it in **Customize → Skills**.
 
-### Anything else
+### ChatGPT
 
-Give [`docs/ios27-design-system.md`](docs/ios27-design-system.md) to any model or teammate. It holds every rule, token value and component spec in one file, including paste-ready CSS.
+Download the same [`ios27-design-system.zip`](https://github.com/axtx/ios27-design-system/releases/latest/download/ios27-design-system.zip). In ChatGPT, open **Plugins**, go to the **Skills** tab, and choose **Add → Upload from your computer**. ChatGPT scans an uploaded skill before you can use it.
 
-## Use it in Claude
+Uploading is offered in Business, Enterprise, Edu and Healthcare workspaces whose admins allow it; see [OpenAI's guide](https://help.openai.com/articles/20001066-skills-in-chatgpt). To use the skill through the API instead, send the same zip to `POST /v1/skills`.
 
-Once the skill is installed, Claude loads it whenever you ask for an iPhone or iPad screen, a mockup, a flow, or anything in the iOS 27 or Liquid Glass style. You can also ask for it by name:
+### Codex and the ChatGPT desktop app
+
+As a plugin, from a terminal:
+
+```bash
+codex plugin marketplace add axtx/ios27-design-system
+codex plugin add ios27-design-system@axtx
+```
+
+Or as a skill folder in `~/.agents/skills`, where Codex and the ChatGPT desktop app look for skills: `./install.sh codex`. Add `--project` to put it in one repository's `.agents/skills` instead.
+
+### Gemini app
+
+Download [`ios27-design-system-gemini.zip`](https://github.com/axtx/ios27-design-system/releases/latest/download/ios27-design-system-gemini.zip) (also in [`dist/`](dist/ios27-design-system-gemini.zip)). On gemini.google.com or in the Gemini app for Mac, open **Customize → Skills**, choose **Create → Upload**, and pick the zip.
+
+This zip holds the same skill, repacked the way Gemini requires: `SKILL.md` sits at the top level, and the TypeScript declarations are named `index.d.ts.txt`, because Gemini turns away an upload that contains a `.ts` file. See [Google's guide](https://support.google.com/gemini/answer/18977944).
+
+### Antigravity and Gemini CLI
+
+As a plugin for Antigravity:
+
+```bash
+agy plugin install https://github.com/axtx/ios27-design-system
+```
+
+Or as a skill folder in `~/.agents/skills`, which Antigravity and Gemini CLI both read: `./install.sh agents`. Gemini CLI can also take it straight from GitHub:
+
+```bash
+gemini skills install https://github.com/axtx/ios27-design-system.git --path skills/ios27-design-system
+```
+
+### Other agents
+
+The [`skills`](https://github.com/vercel-labs/skills) CLI installs it for Cursor, GitHub Copilot, OpenCode, Windsurf, Goose and the other agents it supports:
+
+```bash
+npx skills add axtx/ios27-design-system
+```
+
+For an agent that isn't covered, copy [`skills/ios27-design-system/`](skills/ios27-design-system) into its skills folder: `./install.sh --dir <folder>`.
+
+### The install script
+
+[`install.sh`](install.sh) copies the skill into an agent's skills folder. It leaves an existing copy alone unless you pass `--force`.
+
+```bash
+git clone https://github.com/axtx/ios27-design-system
+cd ios27-design-system
+./install.sh agents
+```
+
+| Command | Installs to | For |
+| --- | --- | --- |
+| `./install.sh claude` | `~/.claude/skills` | Claude Code |
+| `./install.sh agents` | `~/.agents/skills` | Codex, the ChatGPT desktop app, Antigravity, Gemini CLI |
+| `./install.sh --dir <folder>` | the folder you name | Anything else |
+
+Add `--project` to install into the current project (`.claude/skills` or `.agents/skills`) instead of your home folder. To install without cloning, the script downloads the latest release:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/axtx/ios27-design-system/main/install.sh | sh -s -- agents
+```
+
+### Chat apps with no skill support
+
+Meta has not published a way to add a skill to the Muse app. Until it does, paste the text of [`SKILL.md`](https://raw.githubusercontent.com/axtx/ios27-design-system/main/skills/ios27-design-system/SKILL.md) into a chat and ask the assistant to follow it. The assistant can't open the skill's other files there, so the skill tells it to load the components from a CDN and where to read the references.
+
+For any other model or teammate, [`docs/ios27-design-system.md`](docs/ios27-design-system.md) holds every rule, token value and component spec in one file, including paste-ready CSS.
+
+## Use it
+
+Once the skill is installed, your agent loads it whenever you ask for an iPhone or iPad screen, a mockup, a flow, or anything in the iOS 27 or Liquid Glass style. You can also ask for it by name:
 
 - "Use the iOS 27 design system to mock up a settings screen for a podcast app, in light and dark."
 - "Build the sign-up flow as three iPhone screens side by side. Start from the closest example screen."
 - "Check this screen against the iOS 27 guidelines and fix what breaks them."
 
-In Claude Code you can also call it as a command: `/ios27-design-system:ios27-design-system` when it is installed as a plugin, `/ios27-design-system` when it is a skill folder.
+To call it directly:
+
+| Agent | How |
+| --- | --- |
+| Claude Code | `/ios27-design-system:ios27-design-system` as a plugin, `/ios27-design-system` as a skill folder |
+| Codex | `$ios27-design-system`, or pick it from `/skills` |
+| Gemini app | Type `/`, then pick the skill |
 
 ### Make it a project's design system
 
-Add this to the project's `CLAUDE.md`, and every session builds with the system without being asked:
+Add this to the project's `CLAUDE.md`, or to `AGENTS.md` for Codex and other agents that read it, and every session builds with the system without being asked:
 
 ```markdown
 ## Design system
@@ -132,7 +214,7 @@ All UI in this project follows the iOS 27 design system. Use the `ios27-design-s
 ```
 
 - **A web project that ships the components:** copy `tokens.css` and the `components/` folder from the skill's `assets/` into the project, and load them as shown in the next section.
-- **A project that can't run the bundle** (SwiftUI, Figma, slides): Claude works from the token values and each component's rules and metrics instead.
+- **A project that can't run the bundle** (SwiftUI, Figma, slides): the agent works from the token values and each component's rules and metrics instead.
 
 ## Use it in a page
 
@@ -163,6 +245,7 @@ Load the tokens, the stylesheet, React 18 and the bundle, in that order (paths r
 
 - Open [`assets/starter.html`](skills/ios27-design-system/assets/starter.html) for a working page with a theme switcher, or any file in [`assets/previews/`](skills/ios27-design-system/assets/previews) (add `?theme=dark`).
 - Set the theme with `data-theme` on `<html>`: `light`, `dark`, `light-ic` or `dark-ic`.
+- To skip copying files, load the same five from a CDN: put `https://cdn.jsdelivr.net/gh/axtx/ios27-design-system@1/skills/ios27-design-system/assets/` in front of each path above.
 - For one self-contained file, run `python3 skills/ios27-design-system/scripts/inline_page.py page.html out.html --assets skills/ios27-design-system/assets`.
 
 ## Screens and components
@@ -191,15 +274,19 @@ The full guidelines are in [`references/guidelines.md`](skills/ios27-design-syst
 ## Repository layout
 
 ```
-.claude-plugin/           plugin + marketplace manifests (Claude Code)
+.claude-plugin/           plugin and marketplace manifests (Claude Code; Codex reads the marketplace too)
+plugin.json               plugin manifest in the Agent Plugins format (Codex, ChatGPT, Antigravity)
+install.sh                copies the skill into an agent's skills folder
 skills/ios27-design-system/
   SKILL.md                the skill: rules, workflow, page skeleton, component map
   references/             guidelines, building screens, components (+ props), examples, tokens
   assets/                 tokens.css/.json, components/ (bundle.js, bundle.css, index.d.ts, React),
                           starter.html, previews/ (every component and example, runnable)
   scripts/inline_page.py  inline the assets into one HTML file
+  agents/openai.yaml      name, icon and starter prompt for Codex and the ChatGPT desktop app
 docs/                     the PDF reference, the single-file Markdown, README images
-dist/                     the skill as a zip, for claude.ai
+dist/                     the skill as zips: one for Claude and ChatGPT, one for the Gemini app
+tools/package.py          rebuilds the zips in dist/ after the skill changes
 ```
 
 ## Credits and license

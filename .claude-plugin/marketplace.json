@@ -7,7 +7,7 @@
       "name": "ios27-design-system",
       "source": "./",
       "description": "Design and build iOS 27-style interfaces with 27 React components, CSS tokens, screen patterns and example screens.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT",
       "keywords": ["design-system", "ios", "liquid-glass", "react"]
     }
