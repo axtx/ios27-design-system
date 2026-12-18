@@ -1,10 +1,75 @@
+<p align="center">
+  <img src="docs/images/cover.png" width="100%" alt="iOS 27 Design System. Liquid Glass for the web: a Claude skill and 27 React components in four themes. Two iPhone screens from the example app, a saved-articles list in light and an article with its menu open in dark, tilt over diagonal bands of blue, teal, orange, pink and indigo. A Liquid Glass tab bar floats under the title.">
+</p>
+
 # iOS 27 Design System
 
 Apple's iOS 27 design language for the web — Liquid Glass, the system colors with their Increase Contrast variants, the SF type ramp, capsule controls and iOS 27 chrome metrics — packaged as a **Claude skill** and a **React 18 component library**: 27 components, CSS tokens in four themes, screen patterns, seven example screens and a 97-page reference.
 
-![Three iPhone screens of an example app: a saved-articles list, an article with its actions menu open, and an Add to Collection sheet](docs/images/flow.png)
+Install it once, then ask Claude for an iPhone or iPad screen. It builds from these components and tokens, in light and dark, with the motion included.
+
+<p align="center">
+  <b><a href="#install">Install</a></b> &nbsp;·&nbsp;
+  <b><a href="#use-it-in-claude">Use it in Claude</a></b> &nbsp;·&nbsp;
+  <b><a href="#use-it-in-a-page">Use it in a page</a></b> &nbsp;·&nbsp;
+  <b><a href="docs/ios27-design-system.pdf">Reference (PDF)</a></b>
+</p>
+
+<p align="center">
+  <img src="docs/images/demo-glass.gif" width="100%" alt="A Liquid Glass tab bar and three glass buttons over bands of color. The selection moves from Saved to Collections to Highlights and back, the bar shrinks to one tab and a search button, expands again, and the buttons are pressed.">
+</p>
+
+## See it move
+
+Each clip is the shipped component bundle running in a browser. Where a gray dot appears, it is a real pointer doing the tapping and dragging.
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <img src="docs/images/demo-lists.gif" width="240" alt="A saved-articles list on iPhone. A row is swiped left to reveal Archive and Delete, another is swiped right to reveal Read, then the list scrolls and the large title collapses into the toolbar."><br>
+      <b>Lists that follow the finger</b><br>
+      Swipe actions settle with a spring, and the large title collapses into the toolbar as you scroll.
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="docs/images/demo-overlays.gif" width="240" alt="An article on iPhone in dark. Its actions menu opens from the toolbar button, Add to Collection opens a sheet, a collection is chosen and Done closes the sheet."><br>
+      <b>Menus and sheets</b><br>
+      A menu grows from the button that opened it and hands off to a sheet, all on Liquid Glass.
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="docs/images/demo-controls.gif" width="240" alt="A settings screen on iPhone. The text size stepper goes up, a toggle switches on, a pop-up picker changes Appearance to Dark, and turning off Daily Digest hides the row under it."><br>
+      <b>Controls</b><br>
+      Stepper, toggle and pop-up picker in list rows, where iOS puts them.
+    </td>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <img src="docs/images/demo-themes.gif" width="240" alt="The same article screen with its menu open, shown in light, dark, dark with Increased Contrast and light with Increased Contrast."><br>
+      <b>Four themes</b><br>
+      Light, dark, and an Increased Contrast variant of each. One <code>data-theme</code> attribute switches all of it.
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/images/demo-onboarding.gif" width="240" alt="Three onboarding pages on iPhone in dark. Continue moves to the next page, the button becomes Start Reading on the last one, and a drag across the page control scrubs back to the first."><br>
+      <b>Paging</b><br>
+      A page control you can scrub, and a button whose label follows the page.
+    </td>
+    <td align="center" valign="top">
+      <img src="docs/images/demo-tabs.gif" width="240" alt="An iPhone app with a floating tab bar. Tapping Collections shows a download progress bar filling, Highlights shows an empty state, and Saved returns to the list."><br>
+      <b>Tab bar and states</b><br>
+      The floating tab bar moves between a list, a download in progress and an empty state.
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/demo-ipad.gif" width="100%" alt="A read-later library on iPad with a sidebar, a grid of articles and a filter popover. Turning on Unread Only and choosing Long filters the grid, then the sidebar selection moves between sections and the popover reopens.">
+</p>
+<p align="center"><b>iPad</b> — a sidebar, a grid, and a popover whose filters act on the grid as you change them.</p>
 
 ## What's inside
+
+| 27 components | 232 tokens | 4 themes | 7 example screens | 97-page reference |
+| :---: | :---: | :---: | :---: | :---: |
+| Buttons to sheets, each with its rules, props and a runnable preview | Color, type, spacing, radius, blur and motion, as CSS and JSON | Light and dark, each with Increased Contrast | One fictional read-later app, on iPhone and iPad | Every component and screen, in light and dark |
 
 - **A Claude skill** — [`skills/ios27-design-system/`](skills/ios27-design-system/SKILL.md). Teaches Claude the rules, tokens, components and screen patterns, and ships the runtime, so it can mock up and build iOS 27 screens that follow Apple's Human Interface Guidelines.
 - **27 React components** on `window.iOS27`. Every component comes with its rules and props, and has a runnable preview in light and dark.
@@ -100,14 +165,17 @@ Load the tokens, the stylesheet, React 18 and the bundle, in that order (paths r
 - Set the theme with `data-theme` on `<html>`: `light`, `dark`, `light-ic` or `dark-ic`.
 - For one self-contained file, run `python3 skills/ios27-design-system/scripts/inline_page.py page.html out.html --assets skills/ios27-design-system/assets`.
 
-## Screens
+## Screens and components
 
-| | |
-| --- | --- |
-| ![A saved-articles list in light and dark](docs/images/saved-list.png) | ![Settings, an article and onboarding screens](docs/images/screens.png) |
-| ![An iPad library with a sidebar, a grid and a filter popover](docs/images/ipad.png) | ![An empty Highlights tab and a download in progress, dark theme](docs/images/states-dark.png) |
+A flow reads best as screens side by side. This one adds an article to a collection:
+
+![Three iPhone screens of an example app: a saved-articles list, an article with its actions menu open, and an Add to Collection sheet](docs/images/flow.png)
+
+And some of the pieces those screens are built from:
 
 ![Buttons, the tab bar, the toolbar, a menu, a sheet and list rows with swipe actions](docs/images/components.png)
+
+All seven example screens and every component preview are runnable files in [`assets/previews/`](skills/ios27-design-system/assets/previews).
 
 ## The rules, in short
 
