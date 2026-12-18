@@ -1,0 +1,15 @@
+{
+  "name": "axtx",
+  "owner": { "name": "axtx", "url": "https://github.com/axtx" },
+  "metadata": { "description": "Design systems and skills by axtx." },
+  "plugins": [
+    {
+      "name": "ios27-design-system",
+      "source": "./",
+      "description": "Design and build iOS 27-style interfaces with 27 React components, CSS tokens, screen patterns and example screens.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["design-system", "ios", "liquid-glass", "react"]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "ios27-design-system",
+  "description": "Design and build iOS 27-style interfaces — Liquid Glass, Apple system colors, the SF type ramp, capsule controls — with 27 React components, CSS tokens, screen patterns and seven example screens.",
+  "version": "1.0.0",
+  "author": { "name": "axtx", "url": "https://github.com/axtx" },
+  "homepage": "https://github.com/axtx/ios27-design-system",
+  "repository": "https://github.com/axtx/ios27-design-system",
+  "license": "MIT",
+  "keywords": ["design-system", "ios", "liquid-glass", "react", "ui", "mockups", "hig"]
+}

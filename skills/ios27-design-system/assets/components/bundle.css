@@ -1,0 +1,3283 @@
+/* iOS 27 — components/bundle.css
+   Loaded after tokens.css (generated from tokens.json). Every colour, shadow,
+   spacing, radius, layout, blur, duration and easing value comes from tokens.css;
+   this file keeps only what tokens.json cannot hold: the type-scale variables the
+   components read, the type modifiers, the material/glass classes, the iOS 27
+   glass layer (rgb channels x the transparency slider) and the component rules.
+   Source: @ios27_design_system/react (MIT), seunghan91/ios27-design-system. */
+
+
+:root {
+  /* the components read these; the type styles in tokens.json are the source of the .text-* classes */
+  --font-family: var(--font-sans, "SF Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif);
+
+  /* Type Scale — Size */
+  --text-large-title: 34px;
+  --text-title1: 28px;
+  --text-title2: 22px;
+  --text-title3: 20px;
+  --text-headline: 17px;
+  --text-body: 17px;
+  --text-callout: 16px;
+  --text-subheadline: 15px;
+  --text-footnote: 13px;
+  --text-caption1: 12px;
+  --text-caption2: 11px;
+
+  /* Type Scale — Line Height */
+  --lh-large-title: 41px;
+  --lh-title1: 34px;
+  --lh-title2: 28px;
+  --lh-title3: 25px;
+  --lh-headline: 22px;
+  --lh-body: 22px;
+  --lh-callout: 21px;
+  --lh-subheadline: 20px;
+  --lh-footnote: 18px;
+  --lh-caption1: 16px;
+  --lh-caption2: 13px;
+
+  /* Type Scale — Loose Line Height (+2px for multiline) */
+  --lh-large-title-loose: 43px;
+  --lh-title1-loose: 36px;
+  --lh-title2-loose: 30px;
+  --lh-title3-loose: 27px;
+  --lh-headline-loose: 24px;
+  --lh-body-loose: 24px;
+  --lh-callout-loose: 23px;
+
+  /* Type Scale — Letter Spacing */
+  --ls-large-title: 0.4px;
+  --ls-title1: 0.38px;
+  --ls-title2: -0.26px;
+  --ls-title3: -0.45px;
+  --ls-headline: -0.43px;
+  --ls-body: -0.43px;
+  --ls-callout: -0.31px;
+  --ls-subheadline: -0.23px;
+  --ls-footnote: -0.08px;
+  --ls-caption1: 0px;
+  --ls-caption2: 0.06px;
+
+  /* Type Scale — Font Weight */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+}
+
+
+/* --------------------------------------------------------------------------
+   Emphasized Modifier
+   Applies the emphasized (bold/semibold) weight for each style.
+   Usage: <p class="text-body emphasized">
+   -------------------------------------------------------------------------- */
+
+.text-large-title.emphasized {
+  font-weight: var(--weight-bold);
+}
+
+.text-title1.emphasized {
+  font-weight: var(--weight-bold);
+}
+
+.text-title2.emphasized {
+  font-weight: var(--weight-bold);
+}
+
+.text-title3.emphasized {
+  font-weight: var(--weight-semibold);
+}
+
+/* Headline is already semibold; emphasized has no additional effect */
+.text-headline.emphasized {
+  font-weight: var(--weight-semibold);
+}
+
+.text-body.emphasized {
+  font-weight: var(--weight-semibold);
+}
+
+.text-callout.emphasized {
+  font-weight: var(--weight-semibold);
+}
+
+.text-subheadline.emphasized {
+  font-weight: var(--weight-semibold);
+}
+
+.text-footnote.emphasized {
+  font-weight: var(--weight-semibold);
+}
+
+.text-caption1.emphasized {
+  font-weight: var(--weight-semibold);
+}
+
+.text-caption2.emphasized {
+  font-weight: var(--weight-semibold);
+}
+
+
+/* --------------------------------------------------------------------------
+   Italic Modifier
+   Usage: <p class="text-body italic">
+   -------------------------------------------------------------------------- */
+
+.text-large-title.italic,
+.text-title1.italic,
+.text-title2.italic,
+.text-title3.italic,
+.text-headline.italic,
+.text-body.italic,
+.text-callout.italic,
+.text-subheadline.italic,
+.text-footnote.italic,
+.text-caption1.italic,
+.text-caption2.italic {
+  font-style: italic;
+}
+
+
+/* --------------------------------------------------------------------------
+   Emphasized + Italic (compound modifier)
+   Usage: <p class="text-body emphasized italic">
+   -------------------------------------------------------------------------- */
+
+.text-large-title.emphasized.italic {
+  font-weight: var(--weight-bold);
+  font-style: italic;
+}
+
+.text-title1.emphasized.italic {
+  font-weight: var(--weight-bold);
+  font-style: italic;
+}
+
+.text-title2.emphasized.italic {
+  font-weight: var(--weight-bold);
+  font-style: italic;
+}
+
+.text-title3.emphasized.italic {
+  font-weight: var(--weight-semibold);
+  font-style: italic;
+}
+
+.text-headline.emphasized.italic {
+  font-weight: var(--weight-semibold);
+  font-style: italic;
+}
+
+.text-body.emphasized.italic {
+  font-weight: var(--weight-semibold);
+  font-style: italic;
+}
+
+.text-callout.emphasized.italic {
+  font-weight: var(--weight-semibold);
+  font-style: italic;
+}
+
+.text-subheadline.emphasized.italic {
+  font-weight: var(--weight-semibold);
+  font-style: italic;
+}
+
+.text-footnote.emphasized.italic {
+  font-weight: var(--weight-semibold);
+  font-style: italic;
+}
+
+.text-caption1.emphasized.italic {
+  font-weight: var(--weight-semibold);
+  font-style: italic;
+}
+
+.text-caption2.emphasized.italic {
+  font-weight: var(--weight-semibold);
+  font-style: italic;
+}
+
+
+/* --------------------------------------------------------------------------
+   Loose Leading Modifier
+   Adds +2px line-height for multiline text blocks.
+   Only applicable to Large Title through Callout (7 styles).
+   Usage: <p class="text-body text-loose">
+   -------------------------------------------------------------------------- */
+
+.text-large-title.text-loose {
+  line-height: var(--lh-large-title-loose);
+}
+
+.text-title1.text-loose {
+  line-height: var(--lh-title1-loose);
+}
+
+.text-title2.text-loose {
+  line-height: var(--lh-title2-loose);
+}
+
+.text-title3.text-loose {
+  line-height: var(--lh-title3-loose);
+}
+
+.text-headline.text-loose {
+  line-height: var(--lh-headline-loose);
+}
+
+.text-body.text-loose {
+  line-height: var(--lh-body-loose);
+}
+
+.text-callout.text-loose {
+  line-height: var(--lh-callout-loose);
+}
+
+
+/* --------------------------------------------------------------------------
+   Semantic Color Utilities
+   Apply label colors to text.
+   -------------------------------------------------------------------------- */
+
+.text-primary {
+  color: var(--label-primary);
+}
+
+.text-secondary {
+  color: var(--label-secondary);
+}
+
+.text-tertiary {
+  color: var(--label-tertiary);
+}
+
+.text-quaternary {
+  color: var(--label-quaternary);
+}
+
+
+/* Background materials (frosted blur) */
+.material-chrome {
+  background-color: var(--material-chrome-bg);
+  backdrop-filter: blur(var(--blur-chrome));
+  -webkit-backdrop-filter: blur(var(--blur-chrome));
+}
+.material-thick {
+  background-color: var(--material-thick-bg);
+  backdrop-filter: blur(var(--blur-thick));
+  -webkit-backdrop-filter: blur(var(--blur-thick));
+}
+.material-regular {
+  background-color: var(--material-regular-bg);
+  backdrop-filter: blur(var(--blur-regular));
+  -webkit-backdrop-filter: blur(var(--blur-regular));
+}
+.material-thin {
+  background-color: var(--material-thin-bg);
+  backdrop-filter: blur(var(--blur-thin));
+  -webkit-backdrop-filter: blur(var(--blur-thin));
+}
+.material-ultrathin {
+  background-color: var(--material-ultrathin-bg);
+  backdrop-filter: blur(var(--blur-ultrathin));
+  -webkit-backdrop-filter: blur(var(--blur-ultrathin));
+}
+
+/* Liquid Glass — legacy component layer (Toolbar and TabBar use -large) */
+.liquid-glass-large {
+  background-color: var(--glass-large-bg);
+  border-radius: var(--glass-large-radius);
+  box-shadow: var(--shadow-glass-large);
+  backdrop-filter: blur(var(--glass-large-shadow-blur));
+  -webkit-backdrop-filter: blur(var(--glass-large-shadow-blur));
+}
+.liquid-glass-medium {
+  background-color: var(--glass-medium-bg);
+  border-radius: var(--glass-medium-radius);
+  box-shadow: var(--shadow-glass-medium);
+  backdrop-filter: blur(var(--glass-medium-shadow-blur));
+  -webkit-backdrop-filter: blur(var(--glass-medium-shadow-blur));
+}
+.liquid-glass-small {
+  background-color: var(--glass-small-bg);
+  border: 0.5px solid var(--glass-small-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-glass-small);
+  backdrop-filter: blur(var(--glass-small-shadow-blur));
+  -webkit-backdrop-filter: blur(var(--glass-small-shadow-blur));
+}
+.liquid-glass-primary {
+  background-color: var(--glass-primary-bg);
+  border-radius: 8px;
+  box-shadow: var(--shadow-glass-primary);
+  color: var(--glass-primary-icon-color);
+  backdrop-filter: blur(var(--glass-primary-shadow-blur));
+  -webkit-backdrop-filter: blur(var(--glass-primary-shadow-blur));
+}
+.liquid-glass-clear {
+  background-color: var(--glass-clear-bg);
+  border-radius: var(--glass-clear-radius);
+  box-shadow: var(--shadow-glass-clear);
+  backdrop-filter: blur(var(--glass-clear-shadow-blur));
+  -webkit-backdrop-filter: blur(var(--glass-clear-shadow-blur));
+}
+
+
+/* --------------------------------------------------------------------------
+   Scroll Edge Effects
+   Apply to scroll containers. The gradient masks content at scroll edges.
+   -------------------------------------------------------------------------- */
+
+/* Soft: gradient + blur fade */
+
+.scroll-edge-soft-top {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black 100%
+  );
+}
+
+.scroll-edge-soft-bottom {
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black 100%
+  );
+}
+
+.scroll-edge-soft-leading {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black 100%
+  );
+}
+
+.scroll-edge-soft-trailing {
+  mask-image: linear-gradient(
+    to left,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to left,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black 100%
+  );
+}
+
+/* Hard: solid + blur boundary */
+
+.scroll-edge-hard-top {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 1px,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 1px,
+    black 100%
+  );
+  backdrop-filter: blur(var(--scroll-edge-hard-blur));
+  -webkit-backdrop-filter: blur(var(--scroll-edge-hard-blur));
+}
+
+.scroll-edge-hard-bottom {
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    black 1px,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    black 1px,
+    black 100%
+  );
+  backdrop-filter: blur(var(--scroll-edge-hard-blur));
+  -webkit-backdrop-filter: blur(var(--scroll-edge-hard-blur));
+}
+
+.scroll-edge-hard-leading {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 1px,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 1px,
+    black 100%
+  );
+  backdrop-filter: blur(var(--scroll-edge-hard-blur));
+  -webkit-backdrop-filter: blur(var(--scroll-edge-hard-blur));
+}
+
+.scroll-edge-hard-trailing {
+  mask-image: linear-gradient(
+    to left,
+    transparent 0%,
+    black 1px,
+    black 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to left,
+    transparent 0%,
+    black 1px,
+    black 100%
+  );
+  backdrop-filter: blur(var(--scroll-edge-hard-blur));
+  -webkit-backdrop-filter: blur(var(--scroll-edge-hard-blur));
+}
+
+
+/* --------------------------------------------------------------------------
+   Combined Scroll Edge (top + bottom)
+   Common case: vertical scroll container with both edges fading.
+   -------------------------------------------------------------------------- */
+
+.scroll-edge-soft-vertical {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black calc(100% - var(--scroll-edge-soft-blur)),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black calc(100% - var(--scroll-edge-soft-blur)),
+    transparent 100%
+  );
+}
+
+.scroll-edge-soft-horizontal {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black calc(100% - var(--scroll-edge-soft-blur)),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black var(--scroll-edge-soft-blur),
+    black calc(100% - var(--scroll-edge-soft-blur)),
+    transparent 100%
+  );
+}
+
+
+/* --------------------------------------------------------------------------
+   iOS 27 Liquid Glass — the functional layer. Bars, the tab bar, menus,
+   alerts, medium sheets and floating controls; never content (HIG: Materials).
+   Fills, rims, shadows and blurs are tokens, so every theme resolves itself.
+   -------------------------------------------------------------------------- */
+
+.glass {
+  background-color: var(--glass-regular-bg);
+  background-image: linear-gradient(var(--glass-regular-overlay), var(--glass-regular-overlay));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.8);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.8);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-control {
+  background-color: var(--glass-control-bg);
+  -webkit-backdrop-filter: blur(var(--glass-control-blur)) saturate(1.8);
+  backdrop-filter: blur(var(--glass-control-blur)) saturate(1.8);
+  box-shadow: var(--shadow-glass-control);
+  border-radius: var(--radius-full);
+}
+
+/* Stained glass: colour on the background, never on the label (HIG: Color) */
+.glass-prominent {
+  background-color: var(--color-blue);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-glass-control);
+  border-radius: var(--radius-full);
+}
+
+/* Clear: only over photos and video; dim bright media 35% beneath it */
+.glass-clear {
+  background-color: var(--glass-clear-bg);
+  -webkit-backdrop-filter: blur(var(--glass-clear-blur)) saturate(1.8);
+  backdrop-filter: blur(var(--glass-clear-blur)) saturate(1.8);
+  box-shadow: var(--shadow-glass-clear);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-control,
+  .glass-clear {
+    background-color: var(--bg-secondary-elevated);
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+
+/* >>> ios27-glass-layer (generated — do not edit below) >>> */
+/* Measured from Apple's official iOS 27 UI Kit (Figma community file
+   1651309003795292092, kit 27.0.2). Generated by
+   @ios27_design_system/tokens — edit tokens/src/materials.json, then run
+   `node scripts/sync-glass-layer.mjs`. Canonical prefix: --ios27-*.
+   Rules above this block keep the legacy iOS 26 names. */
+
+/* iOS 27 Design Tokens — Materials (Liquid Glass) */
+/* Generated from tokens/materials.json — measured from Apple's iOS 27 UI Kit 27.0.2 */
+
+/* iOS 27 transparency slider — 0 = fully tinted, 1 = ultra clear */
+:root {
+  --ios27-glass-transparency: 0.5;
+}
+
+.ios27-glass-fully-tinted { --ios27-glass-transparency: 0; }
+.ios27-glass-tinted { --ios27-glass-transparency: 0.25; }
+.ios27-glass-default { --ios27-glass-transparency: 0.5; }
+.ios27-glass-clear { --ios27-glass-transparency: 0.75; }
+.ios27-glass-ultra-clear { --ios27-glass-transparency: 1; }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  .ios27-glass-fully-tinted,
+  .ios27-glass-tinted,
+  .ios27-glass-default,
+  .ios27-glass-clear,
+  .ios27-glass-ultra-clear {
+    --ios27-glass-transparency: 0;
+  }
+}
+
+:root {
+  --ios27-glass-rim: rgba(219, 219, 219, 1);
+  --ios27-glass-rim-sm: rgba(235, 235, 235, 1);
+  --ios27-glass-rim-spread: 0.5px;
+  --ios27-glass-inner: rgba(40, 40, 40, 1);
+  --ios27-glass-la-rgb: 255, 255, 255;
+  --ios27-glass-la-alpha: 0.7;
+  --ios27-glass-la-overlay: rgba(191, 191, 191, 0.1);
+  --ios27-glass-la-shadow: 0 8px 48px rgba(0, 0, 0, 0.25);
+  --ios27-glass-me-rgb: 255, 255, 255;
+  --ios27-glass-me-alpha: 0.7;
+  --ios27-glass-me-overlay: rgba(191, 191, 191, 0.1);
+  --ios27-glass-me-shadow: 0 8px 48px rgba(0, 0, 0, 0.25);
+  --ios27-glass-sm-rgb: 116, 116, 128;
+  --ios27-glass-sm-alpha: 0.08;
+  --ios27-glass-sm-overlay: transparent;
+  --ios27-glass-sm-shadow: 0 8px 15px rgba(0, 0, 0, 0.02);
+  --ios27-glass-clear-base: rgba(16, 16, 16, 1);
+  --ios27-glass-clear-overlay: rgba(255, 255, 255, 0.04);
+  --ios27-toolbar-rgb: 255, 255, 255;
+  --ios27-toolbar-alpha: 0.85;
+  --ios27-toolbar-edge: rgba(0, 0, 0, 0.05);
+  --ios27-sidebar-rgb: 247, 247, 247;
+  --ios27-sidebar-alpha: 0.8;
+  --ios27-material-chrome-rgb: 255, 255, 255;
+  --ios27-material-chrome-alpha: 0.75;
+  --ios27-material-thick-rgb: 255, 255, 255;
+  --ios27-material-thick-alpha: 0.84;
+  --ios27-material-thick-overlay: rgba(255, 255, 255, 0.34);
+  --ios27-material-regular-rgb: 255, 255, 255;
+  --ios27-material-regular-alpha: 0.6;
+  --ios27-material-regular-overlay: rgba(255, 255, 255, 0.25);
+  --ios27-material-thin-rgb: 255, 255, 255;
+  --ios27-material-thin-alpha: 0.4;
+  --ios27-material-thin-overlay: rgba(255, 255, 255, 0.05);
+  --ios27-material-ultrathin-rgb: 255, 255, 255;
+  --ios27-material-ultrathin-alpha: 0.07;
+  --ios27-material-ultrathin-overlay: rgba(255, 255, 255, 0.03);
+  --ios27-scroll-hard-rgb: 255, 255, 255;
+  --ios27-scroll-hard-alpha: 0.85;
+  --ios27-scroll-hard-border: rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="dark"],
+:root[data-theme="dark-ic"] {
+  --ios27-glass-rim: rgba(166, 166, 166, 1);
+  --ios27-glass-rim-sm: rgba(230, 230, 230, 1);
+  --ios27-glass-inner: rgba(26, 26, 26, 1);
+  --ios27-glass-la-rgb: 26, 26, 26;
+  --ios27-glass-la-alpha: 0.7;
+  --ios27-glass-la-overlay: transparent;
+  --ios27-glass-la-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+  --ios27-glass-me-rgb: 26, 26, 26;
+  --ios27-glass-me-alpha: 0.7;
+  --ios27-glass-me-overlay: transparent;
+  --ios27-glass-me-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+  --ios27-glass-sm-rgb: 118, 118, 128;
+  --ios27-glass-sm-alpha: 0.12;
+  --ios27-glass-sm-overlay: transparent;
+  --ios27-glass-sm-shadow: 0 8px 15px rgba(0, 0, 0, 0.04);
+  --ios27-toolbar-rgb: 0, 0, 0;
+  --ios27-toolbar-alpha: 0.55;
+  --ios27-toolbar-edge: rgba(0, 0, 0, 0.1);
+  --ios27-sidebar-rgb: 0, 0, 0;
+  --ios27-sidebar-alpha: 0.8;
+  --ios27-material-chrome-rgb: 28, 28, 28;
+  --ios27-material-chrome-alpha: 0.9;
+  --ios27-material-thick-rgb: 0, 0, 0;
+  --ios27-material-thick-alpha: 0.6;
+  --ios27-material-thick-overlay: transparent;
+  --ios27-material-regular-rgb: 0, 0, 0;
+  --ios27-material-regular-alpha: 0.41;
+  --ios27-material-regular-overlay: transparent;
+  --ios27-material-thin-rgb: 0, 0, 0;
+  --ios27-material-thin-alpha: 0.26;
+  --ios27-material-thin-overlay: transparent;
+  --ios27-material-ultrathin-rgb: 0, 0, 0;
+  --ios27-material-ultrathin-alpha: 0.02;
+  --ios27-material-ultrathin-overlay: transparent;
+  --ios27-scroll-hard-rgb: 0, 0, 0;
+  --ios27-scroll-hard-alpha: 0.55;
+  --ios27-scroll-hard-border: rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="light-ic"]) {
+    --ios27-glass-rim: rgba(166, 166, 166, 1);
+    --ios27-glass-rim-sm: rgba(230, 230, 230, 1);
+    --ios27-glass-inner: rgba(26, 26, 26, 1);
+    --ios27-glass-la-rgb: 26, 26, 26;
+    --ios27-glass-la-alpha: 0.7;
+    --ios27-glass-la-overlay: transparent;
+    --ios27-glass-la-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+    --ios27-glass-me-rgb: 26, 26, 26;
+    --ios27-glass-me-alpha: 0.7;
+    --ios27-glass-me-overlay: transparent;
+    --ios27-glass-me-shadow: 0 8px 48px rgba(0, 0, 0, 0.45);
+    --ios27-glass-sm-rgb: 118, 118, 128;
+    --ios27-glass-sm-alpha: 0.12;
+    --ios27-glass-sm-overlay: transparent;
+    --ios27-glass-sm-shadow: 0 8px 15px rgba(0, 0, 0, 0.04);
+    --ios27-toolbar-rgb: 0, 0, 0;
+    --ios27-toolbar-alpha: 0.55;
+    --ios27-toolbar-edge: rgba(0, 0, 0, 0.1);
+    --ios27-sidebar-rgb: 0, 0, 0;
+    --ios27-sidebar-alpha: 0.8;
+    --ios27-material-chrome-rgb: 28, 28, 28;
+    --ios27-material-chrome-alpha: 0.9;
+    --ios27-material-thick-rgb: 0, 0, 0;
+    --ios27-material-thick-alpha: 0.6;
+    --ios27-material-thick-overlay: transparent;
+    --ios27-material-regular-rgb: 0, 0, 0;
+    --ios27-material-regular-alpha: 0.41;
+    --ios27-material-regular-overlay: transparent;
+    --ios27-material-thin-rgb: 0, 0, 0;
+    --ios27-material-thin-alpha: 0.26;
+    --ios27-material-thin-overlay: transparent;
+    --ios27-material-ultrathin-rgb: 0, 0, 0;
+    --ios27-material-ultrathin-alpha: 0.02;
+    --ios27-material-ultrathin-overlay: transparent;
+    --ios27-scroll-hard-rgb: 0, 0, 0;
+    --ios27-scroll-hard-alpha: 0.55;
+    --ios27-scroll-hard-border: rgba(0, 0, 0, 0.1);
+  }
+}
+
+.ios27-liquid-glass-la {
+  backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5)))) saturate(1.8);
+  -webkit-backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5)))) saturate(1.8);
+  background-color: rgba(var(--ios27-glass-la-rgb), calc(var(--ios27-glass-la-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-glass-la-overlay), var(--ios27-glass-la-overlay));
+  border-radius: 34px;
+  box-shadow:
+    var(--ios27-glass-la-shadow),
+    0 0 0 var(--ios27-glass-rim-spread, 0.5px) var(--ios27-glass-rim),
+    inset 0 40px 10px -40px var(--ios27-glass-inner),
+    inset 0 -40px 10px -40px var(--ios27-glass-inner);
+}
+
+.ios27-liquid-glass-me {
+  backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5)))) saturate(1.8);
+  -webkit-backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5)))) saturate(1.8);
+  background-color: rgba(var(--ios27-glass-me-rgb), calc(var(--ios27-glass-me-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-glass-me-overlay), var(--ios27-glass-me-overlay));
+  border-radius: 34px;
+  box-shadow:
+    var(--ios27-glass-me-shadow),
+    0 0 0 var(--ios27-glass-rim-spread, 0.5px) var(--ios27-glass-rim),
+    inset 0 40px 10px -40px var(--ios27-glass-inner),
+    inset 0 -40px 10px -40px var(--ios27-glass-inner);
+}
+
+.ios27-liquid-glass-sm {
+  backdrop-filter: blur(calc(3.6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5)))) saturate(1.8);
+  -webkit-backdrop-filter: blur(calc(3.6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5)))) saturate(1.8);
+  background-color: rgba(var(--ios27-glass-sm-rgb), calc(var(--ios27-glass-sm-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-glass-sm-overlay), var(--ios27-glass-sm-overlay));
+  border-radius: 100px;
+  box-shadow:
+    var(--ios27-glass-sm-shadow),
+    0 0 0 var(--ios27-glass-rim-spread, 0.5px) var(--ios27-glass-rim-sm),
+    inset 0 40px 10px -40px var(--ios27-glass-inner),
+    inset 0 -40px 10px -40px var(--ios27-glass-inner);
+}
+
+/* Active + Prominent small glass — white backing plus a LINEAR_BURN tint */
+.ios27-liquid-glass-sm.ios27-glass-prominent {
+  border-radius: 1000px;
+  background-color: rgba(255, 255, 255, 0.94);
+  background-image: linear-gradient(rgba(0, 136, 255, 1), rgba(0, 136, 255, 1));
+  background-blend-mode: color-burn;
+  --_kitBlendMode: LINEAR_BURN;
+}
+
+.ios27-liquid-glass-clear {
+  backdrop-filter: blur(calc(1.6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5)))) saturate(1.8);
+  -webkit-backdrop-filter: blur(calc(1.6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5)))) saturate(1.8);
+  background-color: var(--ios27-glass-clear-overlay);
+  border-radius: 23px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.02);
+}
+
+.ios27-material-chrome {
+  backdrop-filter: blur(calc(50px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(50px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-chrome-rgb), calc(var(--ios27-material-chrome-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+}
+
+.ios27-material-thick {
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-thick-rgb), calc(var(--ios27-material-thick-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-material-thick-overlay), var(--ios27-material-thick-overlay));
+}
+
+.ios27-material-regular {
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-regular-rgb), calc(var(--ios27-material-regular-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-material-regular-overlay), var(--ios27-material-regular-overlay));
+}
+
+.ios27-material-thin {
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-thin-rgb), calc(var(--ios27-material-thin-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-material-thin-overlay), var(--ios27-material-thin-overlay));
+}
+
+.ios27-material-ultrathin {
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background-color: rgba(var(--ios27-material-ultrathin-rgb), calc(var(--ios27-material-ultrathin-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  background-image: linear-gradient(var(--ios27-material-ultrathin-overlay), var(--ios27-material-ultrathin-overlay));
+}
+
+/* Scroll edge effects — measured from the kit */
+.ios27-scroll-edge-soft {
+  backdrop-filter: blur(calc(10px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(10px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+}
+
+.ios27-scroll-edge-soft::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.9;
+  backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(100px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+
+.ios27-scroll-edge-hard {
+  backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background: rgba(var(--ios27-scroll-hard-rgb), calc(var(--ios27-scroll-hard-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  border-bottom: 1px solid var(--ios27-scroll-hard-border);
+}
+
+/* iOS 27 uniform toolbar — applied once content scrolls under the top bar */
+.ios27-toolbar-uniform {
+  backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(6px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background: rgba(var(--ios27-toolbar-rgb), calc(var(--ios27-toolbar-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  border-bottom: 1px solid var(--ios27-toolbar-edge);
+  transition: background 0.25s cubic-bezier(0.4, 0.0, 0.2, 1.0),
+              backdrop-filter 0.25s cubic-bezier(0.4, 0.0, 0.2, 1.0);
+}
+
+/* iOS 27 sidebar — edge to edge, tinted symbols */
+.ios27-sidebar {
+  backdrop-filter: blur(calc(40px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  -webkit-backdrop-filter: blur(calc(40px * calc(0.5 + 0.8 * var(--ios27-glass-transparency, 0.5))));
+  background: rgba(var(--ios27-sidebar-rgb), calc(var(--ios27-sidebar-alpha) * calc(1.6 + -1.1 * var(--ios27-glass-transparency, 0.5))));
+  padding-inline: 0;
+  border-radius: 0;
+}
+
+/* <<< ios27-glass-layer <<< */
+
+
+/* Component boxes are border-box: the kit's metrics are outer sizes
+   (a 52px list row, 28/36/50px buttons, a 54px tab item, a 36px field). */
+[class^="ios27-"],
+[class*=" ios27-"] {
+  box-sizing: border-box;
+}
+
+
+/* ==========================================================================
+   iOS 27 — Alert. 300pt wide, 14pt padding, radius 34 on Liquid Glass;
+   title/message block padded 8/8/24 with a 10pt gap; 48pt capsule buttons
+   8pt apart, side by side or stacked (kit 27.0.2).
+   ========================================================================== */
+
+.ios27-alert-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background-color: var(--overlay-default);
+  animation: ios27-alert-fade var(--duration-alert-present) var(--easing-apple-default);
+}
+
+.ios27-alert {
+  display: flex;
+  flex-direction: column;
+  width: var(--alert-width);
+  max-width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-alert);
+  color: var(--label-primary);
+  animation: ios27-alert-pop var(--duration-alert-present) var(--easing-spring-snappy);
+}
+
+.ios27-alert:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.ios27-alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: var(--space-2) var(--space-2) var(--space-6);
+  text-align: center;
+}
+
+.ios27-alert-title {
+  margin: 0;
+}
+
+.ios27-alert-message {
+  margin: 0;
+}
+
+.ios27-alert-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ios27-alert-actions--stacked {
+  flex-direction: column;
+}
+
+.ios27-alert-action {
+  flex: 1 1 0;
+  min-height: var(--alert-button-height);
+  padding: 13px var(--space-4);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--fill-secondary);
+  color: var(--label-primary);
+  font-family: var(--font-family);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    background-color var(--duration-fast) var(--easing-apple-default),
+    transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-alert-action:hover:not(:disabled) {
+  background-color: var(--fill-primary);
+}
+
+.ios27-alert-action:active:not(:disabled) {
+  background-color: var(--fill-primary);
+  transform: scale(0.97);
+}
+
+.ios27-alert-action:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.ios27-alert-action--cancel {
+  font-weight: var(--weight-medium);
+}
+
+.ios27-alert-action--destructive {
+  background-color: var(--button-destructive-bg);
+  color: var(--color-red);
+}
+
+.ios27-alert-action--destructive:hover:not(:disabled),
+.ios27-alert-action--destructive:active:not(:disabled) {
+  background-color: var(--button-destructive-prominent-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-alert-backdrop,
+  .ios27-alert { animation: none; }
+  .ios27-alert-action { transition: none; }
+  .ios27-alert-action:active:not(:disabled) { transform: none; }
+}
+
+@keyframes ios27-alert-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ios27-alert-pop {
+  from { opacity: 0; transform: scale(1.12); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Button. Every bordered and glass button is a capsule (kit 27.0.2);
+   heights 28 / 34 / 50.
+   ========================================================================== */
+
+.ios27-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  border-radius: var(--radius-button);
+  font-family: var(--font-family);
+  font-weight: var(--weight-semibold);
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    opacity var(--duration-fast) var(--easing-apple-default),
+    transform var(--duration-fast) var(--easing-apple-default),
+    background-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-btn:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.ios27-btn:active:not(:disabled) {
+  opacity: 0.7;
+  transform: scale(0.97);
+}
+
+.ios27-btn:disabled,
+.ios27-btn[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* -- Sizes ---------------------------------------------------------------- */
+
+.ios27-btn--small {
+  min-height: var(--button-height-small);
+  padding: 4px 10px;
+  gap: 3px;
+  font-size: var(--text-subheadline);
+  line-height: var(--lh-subheadline);
+  letter-spacing: var(--ls-subheadline);
+}
+
+.ios27-btn--medium {
+  min-height: var(--button-height-medium);
+  padding: 7px 14px;
+  font-size: var(--text-body);
+  line-height: 20px;
+  letter-spacing: var(--ls-body);
+}
+
+.ios27-btn--large {
+  min-height: var(--button-height-large);
+  padding: 14px 20px;
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+}
+
+/* Icon-only: a circle as wide as it is tall */
+.ios27-btn--circle { padding: 0; }
+.ios27-btn--circle.ios27-btn--small { width: var(--button-height-small); }
+.ios27-btn--circle.ios27-btn--medium { width: var(--button-height-medium); }
+.ios27-btn--circle.ios27-btn--large { width: var(--button-height-large); }
+
+/* -- Content-layer variants ---------------------------------------------- */
+
+.ios27-btn--filled {
+  background-color: var(--color-blue);
+  color: var(--on-accent);
+}
+
+.ios27-btn--gray {
+  background-color: var(--fill-primary);
+  color: var(--color-blue);
+}
+
+.ios27-btn--tinted {
+  background-color: color-mix(in srgb, var(--color-blue) 15%, transparent);
+  color: var(--color-blue);
+}
+
+.ios27-btn--plain {
+  background-color: transparent;
+  color: var(--color-blue);
+}
+
+.ios27-btn--destructive {
+  background-color: var(--button-destructive-bg);
+  color: var(--color-red);
+}
+
+/* -- Liquid Glass variants (floating controls) ----------------------------- */
+
+.ios27-btn--liquid-glass {
+  background-color: var(--glass-control-bg);
+  color: var(--vibrant-label-primary);
+  font-weight: var(--weight-medium);
+  box-shadow: var(--shadow-glass-control);
+  -webkit-backdrop-filter: blur(var(--glass-control-blur)) saturate(1.8);
+  backdrop-filter: blur(var(--glass-control-blur)) saturate(1.8);
+}
+
+.ios27-btn--liquid-glass-prominent {
+  background-color: var(--color-blue);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-glass-control);
+}
+
+.ios27-btn--liquid-glass:not(.ios27-btn--circle).ios27-btn--medium { padding-inline: 12px; }
+.ios27-btn--liquid-glass:not(.ios27-btn--circle).ios27-btn--large { padding-inline: 20px; }
+
+/* Liquid Glass answers a touch by swelling, not by dimming */
+.ios27-btn--liquid-glass:active:not(:disabled),
+.ios27-btn--liquid-glass-prominent:active:not(:disabled) {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ios27-btn--liquid-glass {
+    background-color: var(--bg-secondary-elevated);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-btn { transition: none; }
+  .ios27-btn:active:not(:disabled) { transform: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — ContextMenu. A Liquid Glass platter (radius 34) with 20pt item
+   tiles, leading symbols, separators between at most ~3 groups (kit, HIG).
+   ========================================================================== */
+
+.ios27-context-menu-trigger {
+  display: contents;
+}
+
+.ios27-context-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.ios27-context-menu {
+  position: fixed;
+  min-width: 220px;
+  max-width: 280px;
+  padding: var(--space-2);
+  border-radius: var(--radius-glass);
+  color: var(--label-primary);
+  overflow: hidden;
+  transform-origin: top left;
+  animation: ios27-context-menu-open var(--duration-context-menu-open) var(--easing-spring-snappy);
+}
+
+.ios27-context-menu:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.ios27-context-menu-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.ios27-context-menu-separator {
+  height: var(--separator-height, 0.5px);
+  margin: 6px var(--space-4);
+  background-color: var(--separator);
+}
+
+.ios27-context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--touch-target-minimum);
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-menu-item);
+  background-color: transparent;
+  color: var(--label-primary);
+  font-family: var(--font-family);
+  font-weight: var(--weight-regular);
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-context-menu-item:hover,
+.ios27-context-menu-item:active {
+  background-color: var(--fill-tertiary);
+}
+
+.ios27-context-menu-item:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+  background-color: var(--fill-tertiary);
+}
+
+.ios27-context-menu-item--destructive {
+  color: var(--color-red);
+}
+
+.ios27-context-menu-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* iOS 27 menus lead with the symbol */
+.ios27-context-menu-icon {
+  order: -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-context-menu { animation: none; }
+  .ios27-context-menu-item { transition: none; }
+}
+
+@keyframes ios27-context-menu-open {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+
+/* ==========================================================================
+   iOS 27 — ListRow
+   Requires foundation CSS (tokens.css). Component classes are `ios27-`
+   prefixed to avoid collisions in consumer apps.
+   ========================================================================== */
+
+.ios27-list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--list-row-height);
+  padding: var(--space-2) var(--content-inset);
+  background-color: var(--bg-grouped-secondary);
+  color: var(--label-primary);
+  position: relative;
+}
+
+/* Hairline separator inset to align with the content (after the leading slot). */
+.ios27-list-row.has-separator::after {
+  content: '';
+  position: absolute;
+  left: var(--ios27-row-separator-inset, var(--content-inset));
+  right: 0;
+  bottom: 0;
+  height: var(--separator-height);
+  background-color: var(--separator-opaque);
+  transform: translateY(-50%); /* keep the hairline inside this row: at 0.5px it can snap onto the next row's first pixel and be painted over */
+}
+
+.ios27-list-row--interactive {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-list-row--interactive:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
+.ios27-list-row--interactive:active {
+  background-color: var(--fill-primary);
+}
+
+/* -- Slots ---------------------------------------------------------------- */
+
+.ios27-list-row-leading {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--label-primary);
+}
+
+.ios27-list-row-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ios27-list-row-trailing {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ios27-list-row-disclosure {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: var(--text-title3);
+  line-height: 1;
+  margin-left: calc(-1 * var(--space-1));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-list-row--interactive {
+    transition: none;
+  }
+}
+
+/* With a leading tile (30pt in the kit) the hairline starts under the text, as in Settings */
+.ios27-list-row:has(> .ios27-list-row-leading) {
+  --ios27-row-separator-inset: calc(var(--content-inset) + 30px + var(--space-3));
+}
+
+
+/* ==========================================================================
+   iOS 27 — ListSection. Inset grouped section; header is the kit's Nested
+   header (footnote semibold, 42pt row), footer pad 16/16/8/6.
+   ========================================================================== */
+
+.ios27-list-section {
+  display: block;
+  margin-bottom: var(--space-6);
+}
+
+.ios27-list-section-header {
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--list-header-height);
+  padding: 10px var(--content-inset) 8px;
+  font-weight: var(--weight-semibold);
+}
+
+.ios27-list-section-footer {
+  padding: 6px var(--content-inset) 8px;
+}
+
+.ios27-list-section-content {
+  background-color: var(--bg-grouped-secondary);
+  border-radius: var(--radius-xxxl);
+  overflow: hidden;
+}
+
+
+/* ==========================================================================
+   iOS 27 — Page. Content runs the full height and scrolls under a floating
+   toolbar and tab bar; a scroll edge effect sits only where content meets
+   them (HIG: Layout, Scroll views). Page measures both bars into
+   --ios27-page-top / --ios27-page-bottom.
+   ========================================================================== */
+
+.ios27-page {
+  --ios27-page-bg: var(--bg-grouped-primary);
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--ios27-page-bg);
+  color: var(--label-primary);
+}
+
+.ios27-page-content {
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: var(--ios27-page-top, 0px);
+  padding-bottom: calc(var(--ios27-page-bottom, 0px) + var(--space-4));
+}
+
+.ios27-page-toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  /* clear the status bar: a Device sets --ios27-safe-top; a web view uses env() */
+  padding-top: var(--ios27-safe-top, env(safe-area-inset-top, 0px));
+}
+
+.ios27-page--plain {
+  --ios27-page-bg: var(--bg-primary);
+}
+
+.ios27-page--no-toolbar > .ios27-page-content {
+  padding-top: var(--ios27-safe-top, env(safe-area-inset-top, 0px));
+}
+
+/* Text sits outside glass in the top bar (titles), so the edge is the more
+   opaque kind: the page colour fading out over a blur. */
+.ios27-page-toolbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--space-4)) 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(to bottom, var(--ios27-page-bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(var(--scroll-edge-soft-blur));
+  backdrop-filter: blur(var(--scroll-edge-soft-blur));
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+.ios27-page-tabbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-2) var(--space-4) var(--space-5);
+  pointer-events: none;
+}
+
+.ios27-page-tabbar > * {
+  pointer-events: auto;
+}
+
+/* Soft edge under the floating tab bar: the controls are glass, so a light fade is enough */
+.ios27-page-tabbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(to top, color-mix(in srgb, var(--ios27-page-bg) 70%, transparent), transparent);
+}
+
+
+/* ==========================================================================
+   iOS 27 — SearchBar (inline, in the content layer). A 44pt capsule padded
+   11/10 with SF Pro Medium 17 text (kit); in a bar, use .glass-control.
+   ========================================================================== */
+
+.ios27-searchbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-family);
+}
+
+.ios27-searchbar-field {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--search-field-height);
+  padding: 0 10px 0 11px;
+  border-radius: var(--radius-full);
+  background-color: var(--fill-secondary);
+  transition: background-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-searchbar-icon {
+  pointer-events: none;
+}
+
+.ios27-searchbar-input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-2) 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: var(--label-primary);
+  font-family: var(--font-family);
+  font-weight: var(--weight-medium);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ios27-searchbar-input::placeholder {
+  color: var(--label-tertiary);
+}
+
+.ios27-searchbar-input:focus,
+.ios27-searchbar-input:focus-visible {
+  outline: none;
+}
+
+.ios27-searchbar-field:focus-within {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.ios27-searchbar-input::-webkit-search-decoration,
+.ios27-searchbar-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ios27-searchbar-cancel {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-blue);
+  font-family: var(--font-family);
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  animation: ios27-searchbar-cancel-in var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-searchbar-cancel:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.ios27-searchbar-cancel:active {
+  opacity: 0.7;
+}
+
+@keyframes ios27-searchbar-cancel-in {
+  from { opacity: 0; transform: translateX(var(--space-3)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-searchbar-field,
+  .ios27-searchbar-cancel { transition: none; animation: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Segmented Control. Capsule track and capsule selection; labels
+   SF Pro Medium 15 (kit).
+   ========================================================================== */
+
+.ios27-segmented {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 2px;
+  border-radius: var(--radius-full);
+  background-color: var(--fill-tertiary);
+}
+
+.ios27-segmented-item {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--label-primary);
+  font-family: var(--font-family);
+  font-size: var(--text-subheadline);
+  line-height: var(--lh-subheadline);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    background-color var(--duration-fast) var(--easing-apple-default),
+    box-shadow var(--duration-fast) var(--easing-apple-default),
+    transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-segmented-item:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 1px;
+}
+
+.ios27-segmented-item:active {
+  transform: scale(0.97);
+}
+
+.ios27-segmented-item.is-active {
+  background-color: var(--segmented-selected-fill);
+  box-shadow: var(--shadow-segment);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-segmented-item { transition: none; }
+  .ios27-segmented-item:active { transform: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Sheet. Medium: a floating Liquid Glass card inset 6pt, top 34 /
+   bottom 58 corners, ~52% tall. Large: edge to edge, 38pt top corners, the
+   top 62pt left showing, opaque. Grabber 58×4 at 5pt; 54pt header with
+   Cancel leading and Done trailing (kit 27.0.2, HIG).
+   ========================================================================== */
+
+.ios27-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: var(--overlay-default);
+  animation: ios27-sheet-fade var(--duration-sheet-present) var(--easing-apple-default);
+}
+
+.ios27-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  color: var(--label-primary);
+  overflow: hidden;
+  will-change: transform;
+  transition: transform var(--duration-sheet-dismiss) var(--easing-apple-default);
+  animation: ios27-sheet-slide var(--duration-sheet-present) var(--easing-spring-gentle);
+}
+
+.ios27-sheet.is-dragging {
+  transition: none;
+}
+
+/* The sheet itself takes focus when it opens (tabindex=-1). It is not a
+   control, so it shows no ring; its buttons and fields do. */
+.ios27-sheet:focus {
+  outline: none;
+}
+
+.ios27-sheet--medium {
+  height: 52.5%;
+  width: calc(100% - 2 * var(--sheet-medium-inset));
+  margin: 0 var(--sheet-medium-inset) var(--sheet-medium-inset);
+  border-radius: var(--radius-glass) var(--radius-glass) var(--radius-sheet-floating-bottom) var(--radius-sheet-floating-bottom);
+  /* larger glass reads more opaque, so body text stays legible (HIG: Color) */
+  background-color: color-mix(in srgb, var(--glass-regular-bg) 55%, var(--bg-grouped-primary-elevated));
+}
+
+/* At full height a sheet stops being glass */
+.ios27-sheet--large,
+.ios27-sheet--full {
+  background-color: var(--bg-grouped-primary-elevated);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.ios27-sheet--large {
+  height: 92.9%;
+  border-radius: var(--radius-popover) var(--radius-popover) 0 0;
+}
+
+.ios27-sheet--full {
+  height: 100%;
+  border-radius: 0;
+}
+
+.ios27-sheet-handle {
+  flex-shrink: 0;
+  cursor: grab;
+  touch-action: none;
+}
+
+.ios27-sheet-handle:active {
+  cursor: grabbing;
+}
+
+.ios27-sheet-grabber {
+  width: var(--sheet-grabber-width);
+  height: var(--sheet-grabber-height);
+  margin: 5px auto 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--fill-primary);
+}
+
+.ios27-sheet-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--toolbar-height);
+  padding: 0 var(--space-4) 10px;
+  text-align: center;
+}
+
+.ios27-sheet-header-leading { justify-self: start; display: flex; gap: var(--space-3); }
+.ios27-sheet-header-trailing { justify-self: end; display: flex; gap: var(--space-3); }
+
+.ios27-sheet-header .ios27-btn--liquid-glass.ios27-btn--circle,
+.ios27-sheet-header .ios27-btn--liquid-glass-prominent.ios27-btn--circle {
+  width: var(--toolbar-item-size);
+  min-height: var(--toolbar-item-size);
+}
+
+.ios27-sheet-title {
+  margin: 0;
+}
+
+.ios27-sheet-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2) var(--content-inset) var(--space-4);
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-sheet-backdrop,
+  .ios27-sheet { animation: none; }
+  .ios27-sheet { transition: none; }
+}
+
+@keyframes ios27-sheet-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ios27-sheet-slide {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Slider (native range input)
+   Requires foundation CSS (tokens.css). Component classes are `ios27-`
+   prefixed to avoid collisions in consumer apps.
+   ========================================================================== */
+
+.ios27-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.ios27-slider-leading,
+.ios27-slider-trailing {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  color: var(--label-secondary);
+}
+
+.ios27-slider.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* -- Track ---------------------------------------------------------------- */
+
+.ios27-slider-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 28px; /* hit area; the visible track is drawn by the pseudo-elements */
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ios27-slider-input:disabled {
+  cursor: not-allowed;
+}
+
+/* WebKit / Blink track; the filled part runs to the thumb centre; --ios27-slider-fill (0–1) is set on .ios27-slider by the component */
+.ios27-slider-input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--fill-secondary);
+  background-image: linear-gradient(to right, var(--color-blue) calc(14px + (100% - 28px) * var(--ios27-slider-fill, 0)), transparent 0);
+}
+
+/* Firefox track */
+.ios27-slider-input::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--fill-secondary);
+}
+
+/* Firefox filled portion */
+.ios27-slider-input::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--color-blue);
+}
+
+/* -- Thumb ---------------------------------------------------------------- */
+
+.ios27-slider-input::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -12px; /* center 28px thumb on 4px track */
+  border-radius: 50%;
+  border: 0.5px solid color-mix(in srgb, var(--black) 8%, transparent);
+  background-color: var(--white);
+  box-shadow: var(--shadow-thumb);
+  transition: transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-slider-input::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 0.5px solid color-mix(in srgb, var(--black) 8%, transparent);
+  background-color: var(--white);
+  box-shadow: var(--shadow-thumb);
+  transition: transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-slider-input:active:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.15);
+  background-color: color-mix(in srgb, var(--white) 72%, transparent); /* glass while held */
+}
+
+.ios27-slider-input:active:not(:disabled)::-moz-range-thumb {
+  transform: scale(1.15);
+  background-color: color-mix(in srgb, var(--white) 72%, transparent); /* glass while held */
+}
+
+/* -- Focus ---------------------------------------------------------------- */
+
+.ios27-slider-input:focus-visible {
+  outline: none;
+}
+
+.ios27-slider-input:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--shadow-thumb), 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--color-blue);
+}
+
+.ios27-slider-input:focus-visible::-moz-range-thumb {
+  box-shadow: var(--shadow-thumb), 0 0 0 2px var(--bg-primary), 0 0 0 4px var(--color-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-slider-input::-webkit-slider-thumb {
+    transition: none;
+  }
+  .ios27-slider-input::-moz-range-thumb {
+    transition: none;
+  }
+  .ios27-slider-input:active:not(:disabled)::-webkit-slider-thumb {
+    transform: none;
+  }
+  .ios27-slider-input:active:not(:disabled)::-moz-range-thumb {
+    transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   iOS 27 — TabBar. A floating Liquid Glass capsule: 54pt row inside a 62pt
+   platter (4pt all round), 72pt-min tabs padded 6/8/7, monochrome items,
+   the selected tab tinted with a pill behind it (kit 27.0.2).
+   ========================================================================== */
+
+.ios27-tabbar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Each group is its own glass capsule: the tabs, and the search tab beside them */
+.ios27-tabbar-group {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 4px;
+  border-radius: var(--radius-full);
+}
+
+.ios27-tabbar-item--search {
+  min-width: var(--tabbar-search-size);
+  width: var(--tabbar-search-size);
+  padding: 0;
+}
+
+.ios27-tabbar-symbol {
+  position: relative;
+  display: inline-flex;
+}
+
+.ios27-tabbar-badge {
+  position: absolute;
+  top: -4px;
+  left: calc(100% - 8px);
+  pointer-events: none;
+}
+
+/* Minimized while content scrolls: the current tab's symbol and the search capsule */
+.ios27-tabbar.is-minimized .ios27-tabbar-item {
+  min-width: var(--tabbar-minimized-height);
+  width: var(--tabbar-minimized-height);
+  min-height: var(--tabbar-minimized-height);
+  padding: 0;
+}
+
+.ios27-tabbar.is-minimized .ios27-tabbar-item.is-active {
+  background-color: transparent;
+}
+
+.ios27-tabbar-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: var(--tabbar-item-min-width);
+  min-height: var(--tabbar-height);
+  padding: 6px var(--space-2) 7px;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--vibrant-label-primary);
+  font-family: var(--font-family);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    color var(--duration-fast) var(--easing-apple-default),
+    background-color var(--duration-fast) var(--easing-apple-default),
+    transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-tabbar-item:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
+.ios27-tabbar-item:active {
+  transform: scale(0.94);
+}
+
+.ios27-tabbar-item.is-active {
+  color: var(--color-blue);
+  background-color: var(--tab-selected-fill);
+}
+
+.ios27-tabbar-label {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-tabbar-item { transition: none; }
+  .ios27-tabbar-item:active { transform: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — TextField. A 44pt capsule on the kit's text-field fill and
+   outline; label above, aligned with the text inside; Clear at the end.
+   ========================================================================== */
+
+.ios27-textfield {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-family);
+}
+
+.ios27-textfield-label {
+  display: block;
+  padding: 0 var(--space-4);
+}
+
+.ios27-textfield-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ios27-textfield-input {
+  flex: 1;
+  width: 100%;
+  min-height: var(--touch-target-minimum);
+  padding: var(--space-2) var(--space-4);
+  margin: 0;
+  border: 1px solid var(--textfield-outline);
+  border-radius: var(--radius-full);
+  background-color: var(--textfield-bg);
+  color: var(--label-primary);
+  font-family: var(--font-family);
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-textfield-field:has(.ios27-textfield-clear) .ios27-textfield-input {
+  padding-right: calc(var(--space-4) + 20px + var(--space-2));
+}
+
+.ios27-textfield-input::placeholder {
+  color: var(--label-tertiary);
+}
+
+.ios27-textfield-input:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+  border-color: var(--color-blue);
+}
+
+.ios27-textfield--disabled .ios27-textfield-input,
+.ios27-textfield-input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ios27-textfield-clear {
+  position: absolute;
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--fill-tertiary);
+  color: var(--label-secondary);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    opacity var(--duration-fast) var(--easing-apple-default),
+    background-color var(--duration-fast) var(--easing-apple-default),
+    transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-textfield-clear:hover {
+  background-color: var(--fill-secondary);
+}
+
+.ios27-textfield-clear:active {
+  transform: scale(0.9);
+  opacity: 0.7;
+}
+
+.ios27-textfield-clear:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-textfield-input,
+  .ios27-textfield-clear { transition: none; }
+  .ios27-textfield-clear:active { transform: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Toggle (switch)
+   Requires foundation CSS (tokens.css). Component classes are `ios27-`
+   prefixed to avoid collisions in consumer apps.
+   ========================================================================== */
+
+.ios27-toggle-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.ios27-toggle-label {
+  color: var(--label-primary);
+}
+
+.ios27-toggle {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  width: 51px;
+  height: 31px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--fill-primary);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-toggle.is-checked {
+  background-color: var(--color-green);
+}
+
+.ios27-toggle:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.ios27-toggle:disabled,
+.ios27-toggle[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* -- Thumb ---------------------------------------------------------------- */
+
+.ios27-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background-color: var(--white);
+  box-shadow: var(--shadow-thumb);
+  transition:
+    transform var(--duration-fast) var(--easing-apple-default),
+    width var(--duration-fast) var(--easing-apple-default),
+    background-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-toggle.is-checked .ios27-toggle-thumb {
+  transform: translateX(20px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-toggle,
+  .ios27-toggle-thumb {
+    transition: none;
+  }
+}
+
+/* While held, the thumb stretches into a Liquid Glass lozenge (HIG: toggles and
+   sliders take on Liquid Glass when a person activates them). */
+.ios27-toggle:active:not(:disabled) .ios27-toggle-thumb {
+  width: 35px;
+  background-color: color-mix(in srgb, var(--white) 72%, transparent);
+  box-shadow: var(--shadow-thumb), 0 0 0 0.5px var(--glass-small-border);
+}
+
+.ios27-toggle.is-checked:active:not(:disabled) .ios27-toggle-thumb {
+  transform: translateX(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-toggle:active .ios27-toggle-thumb { width: 27px; }
+  .ios27-toggle.is-checked:active .ios27-toggle-thumb { transform: translateX(20px); }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Toolbar (top navigation bar). The bar is clear; glass lives on
+   item capsules (kit: 44pt pills, 36pt symbol slots, 12pt between groups).
+   Frame 54pt with 16pt sides and 10pt bottom; large title Bold 34/41.
+   ========================================================================== */
+
+.ios27-toolbar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--label-primary);
+}
+
+.ios27-toolbar-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--toolbar-height);
+  padding: 0 var(--space-4) 10px;
+}
+
+.ios27-toolbar-leading,
+.ios27-toolbar-trailing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ios27-toolbar-trailing {
+  justify-content: flex-end;
+}
+
+.ios27-toolbar-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-align: center;
+  color: var(--label-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios27-toolbar-large-title {
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  color: var(--label-primary);
+}
+
+/* While the large title shows, the inline title waits; it appears once the bar collapses */
+.ios27-toolbar:has(.ios27-toolbar-large-title) .ios27-toolbar-title {
+  visibility: hidden;
+}
+
+/* A glass capsule holding related items */
+.ios27-toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--toolbar-item-size);
+  padding: 0 4px;
+}
+
+.ios27-toolbar-group .ios27-btn {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0 var(--space-2);
+  background-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--vibrant-label-primary);
+  font-weight: var(--weight-medium);
+}
+
+.ios27-toolbar-group .ios27-btn--circle {
+  width: 36px;
+  padding: 0;
+}
+
+/* Glass buttons placed straight in a bar are bar-sized */
+.ios27-toolbar .ios27-btn--liquid-glass,
+.ios27-toolbar .ios27-btn--liquid-glass-prominent {
+  min-height: var(--toolbar-item-size);
+  font-size: var(--text-body);
+  line-height: 20px;
+}
+
+.ios27-toolbar .ios27-btn--liquid-glass.ios27-btn--circle,
+.ios27-toolbar .ios27-btn--liquid-glass-prominent.ios27-btn--circle {
+  width: var(--toolbar-item-size);
+}
+
+.ios27-toolbar .ios27-btn--liquid-glass:not(.ios27-btn--circle),
+.ios27-toolbar .ios27-btn--liquid-glass-prominent:not(.ios27-btn--circle) {
+  padding-inline: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-toolbar { transition: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — ActionSheet. A floating Liquid Glass card at the bottom, drawn to
+   the kit's alert geometry: radius 34, 14pt padding, 48pt capsules 8pt apart;
+   destructive first, Cancel last (HIG).
+   ========================================================================== */
+
+.ios27-action-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--sheet-medium-inset);
+  background-color: var(--overlay-default);
+  animation: ios27-sheet-fade var(--duration-sheet-present) var(--easing-apple-default);
+}
+
+.ios27-action-sheet:focus {
+  outline: none; /* takes focus on open (tabindex=-1); not a control */
+}
+
+.ios27-action-sheet {
+  width: 100%;
+  max-width: 420px;
+  padding: 14px;
+  border-radius: var(--radius-glass) var(--radius-glass) var(--radius-sheet-floating-bottom) var(--radius-sheet-floating-bottom);
+  color: var(--label-primary);
+  animation: ios27-sheet-slide var(--duration-sheet-present) var(--easing-spring-gentle);
+}
+
+.ios27-action-sheet-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2) var(--space-4);
+  text-align: center;
+}
+
+.ios27-action-sheet-title,
+.ios27-action-sheet-message {
+  margin: 0;
+}
+
+.ios27-action-sheet-title {
+  color: var(--label-secondary);
+}
+
+.ios27-action-sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ios27-action-sheet-action {
+  min-height: var(--alert-button-height);
+  padding: 13px var(--space-4);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--fill-secondary);
+  color: var(--label-primary);
+  font-family: var(--font-family);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    background-color var(--duration-fast) var(--easing-apple-default),
+    transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-action-sheet-action:hover:not(:disabled),
+.ios27-action-sheet-action:active:not(:disabled) {
+  background-color: var(--fill-primary);
+}
+
+.ios27-action-sheet-action:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.ios27-action-sheet-action:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.ios27-action-sheet-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ios27-action-sheet-action--destructive {
+  background-color: var(--button-destructive-bg);
+  color: var(--color-red);
+}
+
+.ios27-action-sheet-action--destructive:hover:not(:disabled),
+.ios27-action-sheet-action--destructive:active:not(:disabled) {
+  background-color: var(--button-destructive-prominent-bg);
+}
+
+.ios27-action-sheet-action--cancel {
+  margin-top: var(--space-1);
+  font-weight: var(--weight-semibold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-action-sheet-backdrop,
+  .ios27-action-sheet { animation: none; }
+  .ios27-action-sheet-action { transition: none; }
+  .ios27-action-sheet-action:active:not(:disabled) { transform: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Popover. Liquid Glass at radius 38 (kit), anchored beside its
+   trigger and growing from it; in compact widths, a floating bottom card.
+   ========================================================================== */
+
+.ios27-popover-trigger,
+.ios27-menu-trigger {
+  display: inline-flex;
+}
+
+.ios27-popover-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.ios27-popover-backdrop--compact {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--sheet-medium-inset);
+  background-color: var(--overlay-default);
+}
+
+.ios27-popover {
+  position: fixed;
+  min-width: var(--popover-min-width);
+  max-width: var(--popover-max-width);
+  max-height: 60%;
+  overflow-y: auto;
+  padding: var(--space-4);
+  border-radius: var(--radius-popover);
+  color: var(--label-primary);
+  animation: ios27-popover-open var(--duration-context-menu-open) var(--easing-spring-snappy);
+}
+
+/* The panel takes focus when it opens (tabindex=-1); it is not a control, so no ring */
+.ios27-popover:focus {
+  outline: none;
+}
+
+/* Text-bearing glass reads more opaque, as the medium sheet does (HIG: Color) */
+.ios27-popover.glass {
+  background-color: color-mix(in srgb, var(--glass-regular-bg) 55%, var(--bg-grouped-primary-elevated));
+}
+
+.ios27-popover--compact {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radius-glass) var(--radius-glass) var(--radius-sheet-floating-bottom) var(--radius-sheet-floating-bottom);
+  padding: 0 var(--space-5) var(--space-6);
+  animation: ios27-sheet-slide var(--duration-sheet-present) var(--easing-spring-gentle);
+}
+
+.ios27-popover-title {
+  margin: 0 0 var(--space-2);
+}
+
+.ios27-popover--compact .ios27-popover-title {
+  text-align: center;
+  margin: var(--space-1) 0 var(--space-3);
+}
+
+@keyframes ios27-popover-open {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-popover,
+  .ios27-popover--compact { animation: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Menu (pull-down button) and Picker (pop-up button). The menu is
+   the context-menu platter anchored to its trigger; medium and small layouts
+   add a row of tiles (radius 20, kit).
+   ========================================================================== */
+
+.ios27-menu {
+  animation: ios27-context-menu-open var(--duration-context-menu-open) var(--easing-spring-snappy);
+}
+
+.ios27-menu-tiles {
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-1);
+}
+
+.ios27-menu-tiles--medium { grid-template-columns: repeat(3, 1fr); }
+.ios27-menu-tiles--small { grid-template-columns: repeat(4, 1fr); }
+
+.ios27-menu-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--touch-target-minimum);
+  padding: var(--space-2) var(--space-1);
+  border: none;
+  border-radius: var(--radius-menu-item);
+  background-color: var(--fill-tertiary);
+  color: var(--label-primary);
+  font-family: var(--font-family);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-menu-tiles--medium .ios27-menu-tile { min-height: 64px; }
+
+.ios27-menu-tile:hover,
+.ios27-menu-tile:active {
+  background-color: var(--fill-secondary);
+}
+
+.ios27-menu-tile:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.ios27-menu-tile-icon {
+  display: inline-flex;
+}
+
+.ios27-menu-check {
+  color: var(--label-primary);
+}
+
+/* -- Picker (pop-up button) ----------------------------------------------- */
+
+.ios27-picker-field {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ios27-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--button-height-medium);
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  font-family: var(--font-family);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-picker--plain {
+  color: var(--label-secondary);
+  padding-right: 0;
+}
+
+.ios27-picker--tinted {
+  background-color: color-mix(in srgb, var(--color-blue) 15%, transparent);
+  color: var(--color-blue);
+  font-weight: var(--weight-medium);
+}
+
+.ios27-picker:hover:not(:disabled) {
+  background-color: var(--fill-quaternary);
+}
+
+.ios27-picker--tinted:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-blue) 22%, transparent);
+}
+
+.ios27-picker:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.ios27-picker:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ios27-picker-chevrons {
+  flex-shrink: 0;
+}
+
+/* Menus carry text over arbitrary content: like popovers and the medium sheet,
+   their glass reads more opaque so labels stay legible (HIG: Color) */
+.ios27-context-menu.glass {
+  background-color: color-mix(in srgb, var(--glass-regular-bg) 55%, var(--bg-grouped-primary-elevated));
+}
+
+
+/* ==========================================================================
+   iOS 27 — Sidebar (iPadOS). Edge to edge in the Liquid Glass layer (kit
+   sidebar material), accent-colored symbols, a capsule selection, two
+   levels at most.
+   ========================================================================== */
+
+.ios27-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: var(--sidebar-width);
+  max-width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  /* clears the status bar inside a Device (or env() in a web view) */
+  padding: calc(var(--ios27-safe-top, env(safe-area-inset-top, 0px)) + var(--space-5)) var(--space-3) var(--space-6);
+  background-color: var(--sidebar-bg);
+  -webkit-backdrop-filter: blur(var(--sidebar-blur)) saturate(1.8);
+  backdrop-filter: blur(var(--sidebar-blur)) saturate(1.8);
+  color: var(--label-primary);
+}
+
+.ios27-sidebar-title {
+  padding: 0 var(--space-3);
+}
+
+.ios27-sidebar-heading {
+  margin: 0 0 var(--space-1);
+  padding: 0 var(--space-3);
+}
+
+.ios27-sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ios27-sidebar-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-full);
+}
+
+.ios27-sidebar-row.is-selected {
+  background-color: var(--sidebar-selected-fill);
+  box-shadow: var(--shadow-segment);
+}
+
+.ios27-sidebar-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: var(--touch-target-minimum);
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-family);
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ios27-sidebar-row.is-nested .ios27-sidebar-item {
+  padding-left: calc(var(--space-3) + 24px + var(--space-3));
+}
+
+.ios27-sidebar-row:not(.is-selected):hover {
+  background-color: var(--fill-quaternary);
+}
+
+.ios27-sidebar-row.is-selected .ios27-sidebar-item {
+  font-weight: var(--weight-semibold);
+}
+
+.ios27-sidebar-item:focus-visible,
+.ios27-sidebar-toggle:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
+.ios27-sidebar-icon {
+  display: inline-flex;
+  width: 24px;
+  justify-content: center;
+  color: var(--color-blue);
+}
+
+.ios27-sidebar-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ios27-sidebar-accessory {
+  color: var(--label-secondary);
+}
+
+.ios27-sidebar-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-minimum);
+  height: var(--touch-target-minimum);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-blue);
+  cursor: pointer;
+}
+
+.ios27-sidebar-toggle svg {
+  transition: transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-sidebar-toggle.is-expanded svg {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ios27-sidebar-nav {
+    background-color: var(--bg-secondary);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-sidebar-toggle svg { transition: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — PageControl. 8pt dots 8pt apart (kit); the current dot full
+   strength, the rest faint; a glass capsule while scrubbing (automatic) or
+   always (prominent).
+   ========================================================================== */
+
+.ios27-pagecontrol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target-minimum);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  transition: background-color var(--duration-fast) var(--easing-apple-default),
+    box-shadow var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-pagecontrol--automatic.is-scrubbing,
+.ios27-pagecontrol--automatic:focus-within {
+  background-color: var(--glass-control-bg);
+  box-shadow: var(--shadow-glass-control);
+  -webkit-backdrop-filter: blur(var(--glass-control-blur)) saturate(1.8);
+  backdrop-filter: blur(var(--glass-control-blur)) saturate(1.8);
+}
+
+.ios27-pagecontrol-track {
+  display: flex;
+  align-items: center;
+  gap: var(--page-dot-gap);
+  padding: var(--space-2) 0;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.ios27-pagecontrol--minimal .ios27-pagecontrol-track {
+  cursor: default;
+}
+
+.ios27-pagecontrol-dot {
+  width: var(--page-dot-size);
+  height: var(--page-dot-size);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background-color: var(--label-tertiary);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--duration-fast) var(--easing-apple-default),
+    transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-pagecontrol-dot.is-current {
+  background-color: var(--label-primary);
+}
+
+.ios27-pagecontrol-dot.is-edge {
+  transform: scale(0.6);
+}
+
+.ios27-pagecontrol-dot:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-pagecontrol,
+  .ios27-pagecontrol-dot { transition: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — ProgressBar (4pt capsule track, kit), ActivityIndicator (eight
+   spokes at 14 / 20 / 35, kit), Badge (red capsule), EmptyState.
+   ========================================================================== */
+
+.ios27-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 64px;
+}
+
+.ios27-progress-label {
+  color: var(--label-primary);
+}
+
+.ios27-progress-track {
+  height: var(--progress-track-height);
+  border-radius: var(--radius-full);
+  background-color: var(--fill-tertiary);
+  overflow: hidden;
+}
+
+.ios27-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--color-blue);
+  transition: width var(--duration-normal) var(--easing-apple-ease-out);
+}
+
+/* Activity indicator */
+.ios27-activity {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--label-secondary);
+}
+
+.ios27-activity-spinner {
+  position: relative;
+  display: inline-block;
+  width: var(--spinner-regular);
+  height: var(--spinner-regular);
+  animation: ios27-activity-turn 0.8s steps(8) infinite;
+}
+
+.ios27-activity--small .ios27-activity-spinner { width: var(--spinner-small); height: var(--spinner-small); }
+.ios27-activity--large .ios27-activity-spinner { width: var(--spinner-large); height: var(--spinner-large); }
+
+.ios27-activity-spoke {
+  position: absolute;
+  inset: 0;
+}
+
+.ios27-activity-spoke::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 13%;
+  height: 30%;
+  transform: translateX(-50%);
+  border-radius: var(--radius-full);
+  background-color: currentColor;
+}
+
+@keyframes ios27-activity-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* Badge */
+.ios27-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--badge-height);
+  height: var(--badge-height);
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-red);
+  color: var(--on-red);
+  font-family: var(--font-family);
+  font-size: var(--text-footnote);
+  line-height: 1;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty state */
+.ios27-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 360px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+  text-align: center;
+}
+
+.ios27-empty-icon {
+  display: inline-flex;
+  margin-bottom: var(--space-2);
+  color: var(--label-secondary);
+}
+
+.ios27-empty-title,
+.ios27-empty-description {
+  margin: 0;
+}
+
+.ios27-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-progress-fill { transition: none; }
+  .ios27-activity-spinner { animation-duration: 1.6s; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Stepper (a capsule of − and +, 44pt halves) and DisclosureGroup
+   (a list row whose chevron turns down to reveal more rows).
+   ========================================================================== */
+
+.ios27-stepper-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ios27-stepper-label {
+  flex: 1;
+}
+
+.ios27-stepper-value {
+  min-width: 2ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--label-secondary);
+}
+
+.ios27-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: var(--stepper-height);
+  border-radius: var(--radius-full);
+  background-color: var(--fill-tertiary);
+}
+
+.ios27-stepper-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--stepper-segment-width);
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--label-primary);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: background-color var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-stepper-button:hover:not(:disabled),
+.ios27-stepper-button:active:not(:disabled) {
+  background-color: var(--fill-tertiary);
+}
+
+.ios27-stepper-button:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
+.ios27-stepper-button:disabled {
+  color: var(--label-quaternary);
+  cursor: not-allowed;
+}
+
+.ios27-stepper-divider {
+  width: var(--separator-height);
+  height: 50%;
+  background-color: var(--separator);
+}
+
+.ios27-stepper-field.is-disabled { opacity: 0.4; }
+
+/* Disclosure group */
+.ios27-disclosure-header {
+  width: 100%;
+  border: none;
+  font-family: var(--font-family);
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ios27-disclosure-header:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
+.ios27-disclosure-chevron {
+  flex-shrink: 0;
+  color: var(--color-blue);
+  transition: transform var(--duration-fast) var(--easing-apple-default);
+}
+
+.ios27-disclosure.is-expanded .ios27-disclosure-chevron {
+  transform: rotate(90deg);
+}
+
+.ios27-disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-normal) var(--easing-apple-default);
+}
+
+.ios27-disclosure.is-expanded .ios27-disclosure-panel {
+  grid-template-rows: 1fr;
+}
+
+.ios27-disclosure-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ios27-disclosure-inner > .ios27-list-row,
+.ios27-disclosure-inner > .ios27-swipe > .ios27-list-row {
+  padding-left: calc(var(--content-inset) + var(--space-4));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-disclosure-chevron,
+  .ios27-disclosure-panel,
+  .ios27-stepper-button { transition: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — ListRow swipe actions. Capsule buttons revealed behind the row;
+   they stretch with the drag. The row moves by script (spring physics), so
+   there is no CSS transition on it.
+   ========================================================================== */
+
+.ios27-swipe {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-grouped-secondary);
+}
+
+.ios27-swipe > .ios27-list-row {
+  touch-action: pan-y;
+  will-change: transform;
+  z-index: 1;
+}
+
+.ios27-swipe-actions {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+}
+
+.ios27-swipe-actions--trailing {
+  right: 0;
+  flex-direction: row-reverse; /* the first action sits at the trailing edge */
+  width: var(--ios27-swipe-trailing, 0px);
+}
+
+.ios27-swipe-actions--leading {
+  left: 0;
+  width: var(--ios27-swipe-leading, 0px);
+}
+
+.ios27-swipe-action {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-full);
+  color: var(--white);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: flex-grow var(--duration-fast) var(--easing-apple-default), opacity var(--duration-fast) var(--easing-apple-default);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.ios27-swipe-action:focus-visible {
+  outline: 2px solid var(--label-primary);
+  outline-offset: -3px;
+}
+
+.ios27-swipe-action--destructive { background-color: var(--color-red); color: var(--on-red); }
+.ios27-swipe-action--blue { background-color: var(--color-blue); color: var(--on-accent); }
+.ios27-swipe-action--indigo { background-color: var(--color-indigo); color: var(--on-accent); }
+.ios27-swipe-action--orange { background-color: var(--color-orange); color: var(--black); }
+.ios27-swipe-action--gray { background-color: var(--gray); color: var(--on-accent); }
+
+.ios27-swipe-action-icon {
+  display: inline-flex;
+}
+
+.ios27-swipe-action-label {
+  white-space: nowrap;
+}
+
+/* Full swipe: the edge action (the first one) fills the space; the others give way */
+.ios27-swipe.is-full-trailing .ios27-swipe-actions--trailing .ios27-swipe-action:not(:first-child),
+.ios27-swipe.is-full-leading .ios27-swipe-actions--leading .ios27-swipe-action:not(:first-child) {
+  flex-grow: 0;
+  opacity: 0;
+}
+
+/* A drag is not a press: no pressed highlight while the row is moving */
+.ios27-swipe.is-dragging > .ios27-list-row {
+  background-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios27-swipe-action { transition: none; }
+}
+
+
+/* ==========================================================================
+   iOS 27 — Device. A real-size screen for mockups: status bar, Dynamic Island,
+   home indicator, safe areas. The screen is the containing block for fixed
+   overlays (transform), so sheets, alerts and menus stay inside it.
+   ========================================================================== */
+
+.ios27-device {
+  position: relative;
+  flex: none;
+  width: var(--device-iphone-width);
+  height: var(--device-iphone-height);
+  border-radius: var(--radius-device);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--bg-primary);
+  color: var(--label-primary);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ios27-device--ipad.ios27-device--landscape {
+  width: var(--device-ipad-width);
+  height: var(--device-ipad-height);
+  border-radius: var(--radius-device-ipad);
+}
+
+.ios27-device--ipad.ios27-device--portrait {
+  width: var(--device-ipad-height);
+  height: var(--device-ipad-width);
+  border-radius: var(--radius-device-ipad);
+}
+
+.ios27-device--iphone.ios27-device--landscape {
+  width: var(--device-iphone-height);
+  height: var(--device-iphone-width);
+}
+
+.ios27-device--bezel {
+  box-shadow: 0 0 0 1px var(--separator), var(--shadow-glass-large);
+}
+
+.ios27-device-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* containing block for position: fixed overlays */
+  transform: translateZ(0);
+  border-radius: inherit;
+  background-color: inherit;
+  --ios27-safe-top: var(--safe-area-top);
+  --ios27-safe-bottom: var(--safe-area-bottom);
+}
+
+.ios27-device--ipad .ios27-device-screen {
+  --ios27-safe-top: var(--safe-area-top-ipad);
+  --ios27-safe-bottom: var(--safe-area-bottom-ipad);
+}
+
+.ios27-device--iphone.ios27-device--landscape .ios27-device-screen {
+  --ios27-safe-top: 0px;
+  --ios27-safe-bottom: var(--space-5);
+}
+
+.ios27-device-screen .ios27-page {
+  height: 100%;
+}
+
+/* -- Status bar ------------------------------------------------------------ */
+
+.ios27-device-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--safe-area-top);
+  padding: 0 var(--space-4);
+  pointer-events: none;
+  color: var(--label-primary);
+}
+
+.ios27-device-status--light { color: var(--white); }
+.ios27-device-status--dark { color: var(--black); }
+
+.ios27-device-time {
+  justify-self: center;
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ios27-device-island {
+  width: var(--dynamic-island-width);
+  height: var(--dynamic-island-height);
+  border-radius: var(--radius-full);
+  background-color: var(--black);
+}
+
+.ios27-device-status-glyphs {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ios27-device-status-glyphs svg {
+  display: block;
+}
+
+.ios27-device--iphone.ios27-device--landscape .ios27-device-status {
+  display: none;
+}
+
+.ios27-device--ipad .ios27-device-status {
+  display: flex;
+  justify-content: space-between;
+  height: var(--safe-area-top-ipad);
+  padding: 0 var(--space-5);
+}
+
+.ios27-device--ipad .ios27-device-time {
+  font-size: var(--text-subheadline);
+  letter-spacing: -0.2px;
+}
+
+.ios27-device-date {
+  margin-left: 6px;
+  font-weight: var(--weight-regular);
+}
+
+.ios27-device--ipad .ios27-device-status-glyphs {
+  transform: scale(0.85);
+  transform-origin: right center;
+}
+
+/* -- Home indicator -------------------------------------------------------- */
+
+.ios27-device-home {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 3;
+  width: var(--home-indicator-width);
+  height: var(--home-indicator-height);
+  border-radius: var(--radius-full);
+  background-color: var(--label-primary);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.ios27-device-home--light { background-color: var(--white); }
+.ios27-device-home--dark { background-color: var(--black); }
+
+.ios27-device--ipad .ios27-device-home {
+  width: var(--home-indicator-width-ipad);
+}

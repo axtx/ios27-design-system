@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>iOS 27 starter</title>
+  <!-- 1. tokens, 2. component styles -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/bundle.css">
+  <style>
+    body { margin: 0; padding: 24px; background: var(--bg-grouped-primary); font-family: var(--font-family); }
+    .bar { display: flex; gap: 8px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- 3. React 18, 4. the components (window.iOS27) -->
+  <script src="components/lib/react.production.min.js"></script>
+  <script src="components/lib/react-dom.production.min.js"></script>
+  <script src="components/bundle.js"></script>
+  <script>
+    // A settings screen in an iPhone frame. Swap in your own screen; see references/building-screens.md and references/examples.md.
+    const h = React.createElement;
+    const { Device, Page, Toolbar, ListSection, ListRow, Toggle, Picker, Stepper, SegmentedControl } = iOS27;
+    function Settings() {
+      const [y, setY] = React.useState(0);
+      return h(Device, { 'aria-label': 'Settings on iPhone' },
+        h(Page, { onContentScroll: setY, toolbar: h(Toolbar, { title: 'Settings', largeTitle: true, scrollY: y }) },
+          h('div', { style: { padding: '0 var(--content-inset)' } },
+            h(ListSection, { header: 'Reading' },
+              h(ListRow, { trailing: h(Stepper, { 'aria-label': 'Text Size', defaultValue: 17, min: 12, max: 28, formatValue: v => v + ' pt' }) }, 'Text Size'),
+              h(ListRow, { trailing: h(Picker, { 'aria-label': 'Appearance', defaultValue: 'auto', options: [{ value: 'auto', label: 'Automatic' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }] }) }, 'Appearance'),
+              h(ListRow, { separator: false, trailing: h(Toggle, { 'aria-label': 'Show Reading Time', defaultChecked: true }) }, 'Show Reading Time')),
+            h(ListSection, { header: 'About', footer: 'Built with the iOS 27 design system.' },
+              h(ListRow, { disclosure: true, onClick: () => {} }, 'Acknowledgements'),
+              h(ListRow, { disclosure: true, separator: false, onClick: () => {} }, 'Privacy')))));
+    }
+    function App() {
+      const themes = ['light', 'dark', 'light-ic', 'dark-ic'];
+      const [t, setT] = React.useState(0);
+      React.useEffect(() => { document.documentElement.dataset.theme = themes[t]; }, [t]);
+      return h('div', null,
+        h('div', { className: 'bar' }, h(SegmentedControl, { segments: ['Light', 'Dark', 'Light IC', 'Dark IC'], selected: t, onChange: setT, 'aria-label': 'Theme' })),
+        h(Settings));
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+  </script>
+</body>
+</html>
